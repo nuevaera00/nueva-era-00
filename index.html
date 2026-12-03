@@ -8,98 +8,368 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#f7f7f5;color:#111;font-family:Arial,Helvetica,sans-serif}
 
-header{background:#090909;color:white;padding:22px 7%;display:flex;align-items:center;justify-
-content:space-between;gap:20px;flex-wrap:wrap}
+body{
+background:#f7f7f5;
+color:#111;
+font-family:Arial,Helvetica,sans-serif
+}
 
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+/* ENCABEZADO */
+header{
+background:#090909;
+color:white;
+padding:22px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px
+}
+
+.logo{
+font-size:18px;
+font-weight:900;
+letter-spacing:2px;
+white-space:nowrap
+}
+
 .logo span{color:#aaa}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:12px;letter-spacing:1px}
-.header-actions{display:flex;gap:10px;flex-wrap:wrap}
 
-.header-actions a{color:white;text-decoration:none;border:1px solid #555;padding:10px 13px;font-
-size:11px}
+nav{
+display:flex;
+gap:28px
+}
 
-.hero{background:#111;color:white;min-height:390px;padding:90px 8%;display:flex;flex-
-direction:column;justify-content:center}
+nav a{
+color:white;
+text-decoration:none;
+font-size:11px;
+letter-spacing:1.5px;
+transition:.2s
+}
 
-.eyebrow{color:#aaa;font-size:11px;letter-spacing:4px;margin-bottom:22px}
-.hero h1{font-size:clamp(42px,8vw,85px);line-height:.95;letter-spacing:-4px;max-width:700px}
-.hero p{color:#bbb;margin-top:22px;font-size:14px}
-.hero a{display:inline-block;margin-top:30px;background:white;color:black;padding:15px
-24px;width:fit-content;text-decoration:none;font-size:11px;font-weight:bold;letter-spacing:1px}
+nav a:hover{color:#aaa}
+
+/* PORTADA */
+.hero{
+
+background:#111;
+color:white;
+min-height:430px;
+padding:85px 8%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:flex-start;
+text-align:left
+}
+
+.eyebrow{
+color:#aaa;
+font-size:11px;
+letter-spacing:5px;
+margin-bottom:25px
+}
+
+.hero h1{
+font-size:clamp(42px,8vw,85px);
+line-height:.98;
+letter-spacing:-3px;
+max-width:800px;
+font-weight:900
+}
+
+.hero .collection{
+
+color:white;
+font-size:12px;
+letter-spacing:3px;
+margin-top:20px
+}
+
+.hero a{
+display:inline-block;
+margin-top:25px;
+background:transparent;
+color:white;
+border:1px solid white;
+padding:12px 22px;
+width:fit-content;
+text-decoration:none;
+font-size:10px;
+font-weight:bold;
+letter-spacing:2px;
+transition:.3s
+}
+
+.hero a:hover{
+background:white;
+color:black
+}
+
+/* CATÁLOGO */
+
 .catalog,.cart-section{padding:65px 7%}
 
-.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:15px}
-.section-top h2{font-size:30px;letter-spacing:-1px}
+.section-top{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:30px;
+gap:15px
+}
+
+.section-top h2{
+font-size:30px;
+letter-spacing:-1px
+}
+
 .section-top p{color:#777;font-size:12px}
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
 
-.filters button{border:1px solid #ccc;background:transparent;padding:10px 16px;cursor:pointer;font-
-size:11px;letter-spacing:1px}
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-bottom:28px
+}
 
-.filters button.active,.filters button:hover{background:#111;color:white;border-color:#111}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.product{background:white;padding-bottom:20px;position:relative}
+.filters button{
+border:1px solid #ccc;
+background:transparent;
 
-.product-photo{height:310px;background:#e5e5e3;display:flex;justify-content:center;align-
-items:center;overflow:hidden;color:#999;font-size:12px;letter-spacing:2px}
+padding:10px 16px;
+cursor:pointer;
+font-size:11px;
+letter-spacing:1px
+}
 
-.product-photo img{width:100%;height:100%;object-fit:cover}
+.filters button.active,.filters button:hover{
+background:#111;
+color:white;
+border-color:#111
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px
+}
+
+.product{
+background:white;
+padding-bottom:20px;
+position:relative
+}
+
+.product-photo{
+height:310px;
+background:#e5e5e3;
+
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:#999;
+font-size:12px;
+letter-spacing:2px
+}
+
+.product-photo img{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
 .product-info{padding:18px 16px 0}
-.category{color:#888;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+
+.category{
+color:#888;
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase
+}
+
 .product h3{margin:9px 0;font-size:16px}
-.price{font-size:17px;font-weight:bold;margin-bottom:16px}
-.product select,.product input{padding:10px;border:1px solid #ddd;background:white;margin:0 5px
-12px 0}
+
+.price{
+
+font-size:17px;
+font-weight:bold;
+margin-bottom:16px
+}
+
+.product select,.product input{
+padding:10px;
+border:1px solid #ddd;
+background:white;
+margin:0 5px 12px 0
+}
+
 .product select{width:100%}
 .product input{width:100%}
-.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-.buy,.add-cart{display:block;width:100%;padding:13px 7px;border:0;cursor:pointer;font-
-size:10px;letter-spacing:.5px;font-weight:bold}
+.product-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.buy,.add-cart{
+display:block;
+width:100%;
+padding:13px 7px;
+border:0;
+cursor:pointer;
+
+font-size:10px;
+letter-spacing:.5px;
+font-weight:bold
+}
 
 .buy{background:#111;color:white}
 .add-cart{background:#e8e8e6;color:#111}
 .buy:hover{background:#444}
 .add-cart:hover{background:#d5d5d2}
 
-.favorite{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-
-radius:50%;background:white;font-size:22px;cursor:pointer}
+.favorite{
+position:absolute;
+top:12px;
+right:12px;
+width:40px;
+height:40px;
+border:0;
+border-radius:50%;
+background:white;
+font-size:22px;
+cursor:pointer
+}
 
 .favorite.active{color:#d00035}
-.empty{display:none;padding:35px 0;color:#777}
-.cart-section{background:#eee}
-.cart-list{display:grid;gap:12px;margin:25px 0}
 
-.cart-item{background:white;padding:15px;display:flex;justify-content:space-between;align-
-items:center;gap:15px;flex-wrap:wrap}
+.empty{
+display:none;
+
+padding:35px 0;
+color:#777
+}
+
+/* FAVORITOS Y CARRITO */
+.cart-section{background:#eee}
+
+.cart-list{
+display:grid;
+gap:12px;
+margin:25px 0
+}
+
+.cart-item{
+background:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
 
 .cart-item p{font-size:13px;line-height:1.7}
-.remove{border:1px solid #aaa;background:white;padding:8px 12px;cursor:pointer}
-.cart-total{font-size:20px;font-weight:bold;margin:20px 0}
 
-.checkout{background:#111;color:white;padding:15px 22px;border:0;cursor:pointer;font-
-weight:bold;letter-spacing:1px}
+.remove{
+border:1px solid #aaa;
+
+background:white;
+padding:8px 12px;
+cursor:pointer
+}
+
+.cart-total{
+font-size:20px;
+font-weight:bold;
+margin:20px 0
+}
+
+.checkout{
+background:#111;
+color:white;
+padding:15px 22px;
+border:0;
+cursor:pointer;
+font-weight:bold;
+letter-spacing:1px
+}
 
 .checkout:hover{background:#444}
+
 .cart-empty{color:#777;font-size:14px}
-footer{background:#090909;color:white;text-align:center;padding:45px 20px}
-footer h2{letter-spacing:3px;margin-bottom:12px}
-footer p{color:#aaa;font-size:12px;line-height:2}
-@media(max-width:750px){
-header{padding:20px;flex-direction:column}
-nav{justify-content:center}
-.header-actions{justify-content:center}
-.hero{min-height:340px;padding:65px 7%}
-.products{grid-template-columns:repeat(2,1fr);gap:12px}
-.product-photo{height:220px}
-.product-info{padding:13px 10px 0}
-.section-top{align-items:start;flex-direction:column}
+
+/* PIE DE PÁGINA */
+footer{
+
+background:#090909;
+color:white;
+text-align:center;
+padding:45px 20px
 }
+
+footer h2{letter-spacing:3px;margin-bottom:12px}
+
+footer p{
+color:#aaa;
+font-size:12px;
+line-height:2
+}
+
+/* CELULARES */
+@media(max-width:750px){
+
+header{
+padding:20px;
+flex-direction:column;
+gap:18px
+}
+
+.logo{font-size:17px}
+
+nav{
+justify-content:center;
+
+gap:22px
+}
+
+nav a{font-size:10px}
+
+.hero{
+min-height:350px;
+padding:65px 7%
+}
+
+.hero h1{
+font-size:clamp(40px,9vw,65px);
+letter-spacing:-2px
+}
+
+.eyebrow{letter-spacing:3px}
+
+.products{
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+
+.product-photo{height:220px}
+
+.product-info{padding:13px 10px 0}
+
+.section-top{
+
+align-items:start;
+flex-direction:column
+}
+}
+
 @media(max-width:380px){
+
+nav{gap:15px}
+
 .products{grid-template-columns:1fr}
 
 .product-photo{height:300px}
@@ -111,25 +381,28 @@ nav{justify-content:center}
 
 <header>
 <div class="logo">NUEVA ERA <span>00</span></div>
+
 <nav>
 <a href="#inicio">INICIO</a>
 <a href="#catalogo">CATÁLOGO</a>
 <a href="#contacto">CONTACTO</a>
 </nav>
-<div class="header-actions">
-<a href="#favoritos">♥ FAVORITOS</a>
-<a href="#carrito">CARRITO (<span id="cart-count">0</span>)</a>
-</div>
 </header>
 
 <section class="hero" id="inicio">
-<div class="eyebrow">URBAN STREETWEAR · ARGENTINA</div>
+
+<div class="eyebrow">U R B A N &nbsp; S T R E E T W E A R &nbsp; A R G E N T I N A</div>
+
 <h1>UNA NUEVA<br>FORMA DE VESTIR.</h1>
-<p>Descubrí nuestra primera colección.</p>
+
+<p class="collection">COLECCIÓN 001</p>
+
 <a href="#catalogo">EXPLORAR COLECCIÓN ↗</a>
+
 </section>
 
 <main class="catalog" id="catalogo">
+
 <div class="section-top">
 <div>
 <p class="eyebrow">NUESTRA SELECCIÓN</p>
@@ -142,37 +415,46 @@ nav{justify-content:center}
 <button class="active" onclick="filterProducts('Todos',this)">TODOS</button>
 <button onclick="filterProducts('Buzos',this)">BUZOS</button>
 <button onclick="filterProducts('Remeras',this)">REMERAS</button>
+
 <button onclick="filterProducts('Pantalones',this)">PANTALONES</button>
 <button onclick="filterProducts('Accesorios',this)">ACCESORIOS</button>
 </div>
 
 <div class="products" id="products"></div>
 <p class="empty" id="empty">Próximamente nuevos productos.</p>
+
 </main>
 
 <section class="cart-section" id="favoritos">
+
 <div class="section-top">
 <div>
 <p class="eyebrow">TUS PRENDAS GUARDADAS</p>
 <h2>FAVORITOS ♥</h2>
 </div>
-
 </div>
+
 <div class="products" id="favorites-list"></div>
 <p class="cart-empty" id="favorites-empty">Todavía no guardaste favoritos.</p>
+
 </section>
 
 <section class="cart-section" id="carrito">
+
 <div class="section-top">
 <div>
+
 <p class="eyebrow">TU SELECCIÓN</p>
 <h2>MI CARRITO</h2>
 </div>
 </div>
+
 <div class="cart-list" id="cart-list"></div>
 <p class="cart-empty" id="cart-empty">Tu carrito está vacío.</p>
 <p class="cart-total" id="cart-total">TOTAL: $0</p>
+
 <button class="checkout" onclick="checkoutCart()">FINALIZAR COMPRA ↗</button>
+
 </section>
 
 <footer id="contacto">
@@ -183,13 +465,13 @@ nav{justify-content:center}
 </footer>
 
 <script>
-// COLOCÁ TU WHATSAPP CON CÓDIGO DE PAÍS.
 
-// Ejemplo de formato: 5492911234567
-const whatsapp = "5492920340479";
+// COLOCÁ TU WHATSAPP CON CÓDIGO DE PAÍS.
+const whatsapp = "549XXXXXXXXXX";
 
 // EDITÁ AQUÍ TUS PRODUCTOS
 const products = [
+
 {
 id:"buzo-azul",
 name:"Buzo urbano azul",
@@ -212,12 +494,12 @@ image:""
 id:"pantalon-urbano",
 name:"Pantalón urbano",
 category:"Pantalones",
-
 price:39000,
 sizes:["S","M","L","XL"],
 colors:["Negro"],
 image:""
 }
+
 ];
 
 let cart = JSON.parse(localStorage.getItem("ne00-cart") || "[]");
@@ -258,13 +540,17 @@ onclick="toggleFavorite('${product.id}')"
 aria-label="Guardar en favoritos">
 ${isFavorite?"♥":"♡"}
 </button>
+
 <div class="product-photo">${photo}</div>
+
 <div class="product-info">
 <p class="category">${product.category}</p>
 <h3>${product.name}</h3>
 <p class="price">${money(product.price)}</p>
+
 <select id="size-${product.id}" aria-label="Elegir talle">${sizes}</select>
 <select id="color-${product.id}" aria-label="Elegir color">${colors}</select>
+
 <input id="qty-${product.id}" type="number" min="1" value="1"
 aria-label="Cantidad">
 
@@ -272,6 +558,7 @@ aria-label="Cantidad">
 <button class="add-cart" onclick="addToCart('${product.id}')">
 AGREGAR AL CARRITO
 </button>
+
 <button class="buy" onclick="buyNow('${product.id}')">
 COMPRAR AHORA
 </button>
@@ -294,9 +581,10 @@ empty.style.display=filtered.length?"none":"block";
 }
 
 function filterProducts(category,button){
-document.querySelectorAll(".filters button")
 
+document.querySelectorAll(".filters button")
 .forEach(btn=>btn.classList.remove("active"));
+
 button.classList.add("active");
 renderProducts(category);
 }
@@ -307,6 +595,7 @@ favorites=favorites.filter(item=>item!==id);
 }else{
 favorites.push(id);
 }
+
 saveData();
 refreshAll();
 }
@@ -316,6 +605,7 @@ const container=document.getElementById("favorites-list");
 const selected=products.filter(p=>favorites.includes(p.id));
 
 container.innerHTML=selected.map(productCard).join("");
+
 document.getElementById("favorites-empty").style.display=
 selected.length?"none":"block";
 }
@@ -323,7 +613,6 @@ selected.length?"none":"block";
 function addToCart(id){
 const product=products.find(p=>p.id===id);
 const size=document.getElementById("size-"+id).value;
-
 const color=document.getElementById("color-"+id).value;
 const quantity=Number(document.getElementById("qty-"+id).value);
 
@@ -351,12 +640,12 @@ function removeFromCart(index){
 cart.splice(index,1);
 saveData();
 renderCart();
-
 }
 
 function renderCart(){
 const container=document.getElementById("cart-list");
 const empty=document.getElementById("cart-empty");
+
 let total=0;
 let count=0;
 
@@ -365,6 +654,7 @@ const product=products.find(p=>p.id===item.id);
 if(!product)return "";
 
 const subtotal=product.price*item.quantity;
+
 total+=subtotal;
 count+=item.quantity;
 
@@ -373,25 +663,27 @@ return `
 <p>
 <strong>${product.name}</strong><br>
 Talle: ${item.size} · Color: ${item.color}<br>
+
 Cantidad: ${item.quantity}<br>
 Subtotal: ${money(subtotal)}
 </p>
+
 <button class="remove" onclick="removeFromCart(${index})">
 QUITAR
 </button>
-
 </div>
 `;
 }).join("");
 
 empty.style.display=cart.length?"none":"block";
+
 document.getElementById("cart-total").textContent="TOTAL: "+money(total);
-document.getElementById("cart-count").textContent=count;
 }
 
 function refreshAll(){
 const active=document.querySelector(".filters button.active");
 const category=active?active.textContent.trim():"TODOS";
+
 const categories={
 "TODOS":"Todos",
 "BUZOS":"Buzos",
@@ -399,6 +691,7 @@ const categories={
 "PANTALONES":"Pantalones",
 "ACCESORIOS":"Accesorios"
 };
+
 renderProducts(categories[category]||"Todos");
 renderFavorites();
 renderCart();
@@ -407,7 +700,6 @@ renderCart();
 function openWhatsApp(message){
 if(whatsapp==="549XXXXXXXXXX"){
 alert("Primero tenés que configurar tu número de WhatsApp en el código.");
-
 return;
 }
 
@@ -435,7 +727,6 @@ let message="¡Hola! Quiero comprar en NUEVA ERA 00.\n\n";
 message+="Producto: "+product.name+"\n";
 message+="Precio unitario: "+money(product.price)+"\n";
 message+="Talle: "+size+"\n";
-
 message+="Color: "+color+"\n";
 message+="Cantidad: "+quantity+"\n";
 message+="Enlace del producto: "+productLink(product)+"\n";
@@ -463,7 +754,6 @@ const product=products.find(p=>p.id===item.id);
 if(!product)return;
 
 const subtotal=product.price*item.quantity;
-
 total+=subtotal;
 
 message+="Producto: "+product.name+"\n";
@@ -482,6 +772,7 @@ message+="\n";
 });
 
 message+="TOTAL DE PRODUCTOS: "+money(total)+"\n\n";
+
 message+="¿Me confirmás la disponibilidad y el envío?";
 
 openWhatsApp(message);
@@ -490,6 +781,7 @@ openWhatsApp(message);
 renderProducts();
 renderFavorites();
 renderCart();
+
 </script>
 
 </body>
