@@ -420,17 +420,6 @@ nav a:hover{color:var(--silver)}
 .cart-section{background:#111;color:#f3f3f1;border-top:1px solid #333}
 .cart-section .eyebrow{color:var(--silver)}
 .cart-section .section-top h2{color:#fff}
-  /* MEJORA VISUAL DEL CARRITO NUEVA ERA 00 */
-#carrito.app-page .section-top h2 {
-  color: #292929 !important;
-}
-
-#carrito .cart-total,
-#carrito .total-amount {
-  color: #171717 !important;
-  font-size: 28px !important;
-  font-weight: 800 !important;
-}
 .cart-item{background:#202020;color:#f3f3f1;border:1px solid #555}
 .remove{background:transparent;color:#eee;border:1px solid #92969c}
 .remove:hover{background:var(--silver);color:#080808}
@@ -760,6 +749,12 @@ body.ne-admin-mode #ne-admin-app{display:block}
  .ne-admin-field.full{grid-column:auto}
  .ne-admin-product{align-items:flex-start;flex-direction:column}
 }
+
+/* LEGIBILIDAD DE FAVORITOS Y CARRITO */
+#favoritos .section-top h2,#carrito .section-top h2{color:#fff}
+#favoritos .page-subtitle,#carrito .page-subtitle{color:#d0d0d0}
+#favoritos .cart-empty,#carrito .cart-empty{color:#c7c7c7}
+#ne-cart-toast{font-family:Arial,Helvetica,sans-serif}
 </style>
 </head>
 
@@ -942,10 +937,35 @@ body.ne-admin-mode #ne-admin-app{display:block}
         </form>
       </section>
       <section class="ne-admin-panel">
-        <h2>Colores de la tienda</h2>
-        <p class="ne-admin-muted">Elegí el color principal que se usa en el encabezado y la portada.</p>
-        <div class="ne-admin-field" style="max-width:260px;margin-top:14px"><label for="ne-theme-color">COLOR PRINCIPAL</label><input id="ne-theme-color" type="color" value="#090909"></div>
-        <div class="ne-admin-actions"><button class="ne-admin-btn" type="button" onclick="neSaveTheme()">GUARDAR COLOR</button></div>
+        <h2>Diseño y apariencia</h2>
+        <p class="ne-admin-muted">Personalizá los colores, la tipografía y los textos. Los cambios se guardan para que los vean tus clientes.</p>
+        <div class="ne-admin-grid" style="margin-top:16px">
+          <div class="ne-admin-field"><label for="ne-color-header">ENCABEZADO</label><input id="ne-color-header" type="color" value="#090909"></div>
+          <div class="ne-admin-field"><label for="ne-color-hero">PORTADA</label><input id="ne-color-hero" type="color" value="#111111"></div>
+          <div class="ne-admin-field"><label for="ne-color-page">FONDO GENERAL</label><input id="ne-color-page" type="color" value="#f7f7f5"></div>
+          <div class="ne-admin-field"><label for="ne-color-text">TEXTO GENERAL</label><input id="ne-color-text" type="color" value="#111111"></div>
+          <div class="ne-admin-field"><label for="ne-color-nav">TEXTO DEL MENÚ</label><input id="ne-color-nav" type="color" value="#ffffff"></div>
+          <div class="ne-admin-field"><label for="ne-color-footer">PIE DE PÁGINA</label><input id="ne-color-footer" type="color" value="#090909"></div>
+          <div class="ne-admin-field"><label for="ne-color-button">BOTONES</label><input id="ne-color-button" type="color" value="#090909"></div>
+          <div class="ne-admin-field"><label for="ne-color-cart">CARRITO Y FAVORITOS</label><input id="ne-color-cart" type="color" value="#111111"></div>
+          <div class="ne-admin-field"><label for="ne-font-family">TIPOGRAFÍA</label><select id="ne-font-family"><option value="Arial,Helvetica,sans-serif">Moderna (Arial)</option><option value="Georgia,serif">Clásica (Georgia)</option><option value="Verdana,sans-serif">Simple (Verdana)</option><option value="'Trebuchet MS',sans-serif">Urbana (Trebuchet)</option></select></div>
+          <div class="ne-admin-field"><label for="ne-title-size">TAMAÑO DE TÍTULOS</label><select id="ne-title-size"><option value="compact">Compacto</option><option value="normal">Normal</option><option value="large">Grande</option></select></div>
+          <div class="ne-admin-field"><label for="ne-body-size">TAMAÑO DE TEXTO</label><select id="ne-body-size"><option value="small">Chico</option><option value="normal">Normal</option><option value="large">Grande</option></select></div>
+        </div>
+        <h3 style="margin-top:24px">Textos de la portada</h3>
+        <div class="ne-admin-grid" style="margin-top:12px">
+          <div class="ne-admin-field full"><label for="ne-hero-title">TÍTULO PRINCIPAL</label><textarea id="ne-hero-title" rows="2">UNA NUEVA
+FORMA DE VESTIR.</textarea></div>
+          <div class="ne-admin-field full"><label for="ne-hero-subtitle">TEXTO SECUNDARIO</label><input id="ne-hero-subtitle" value="COLECCIÓN 001 / TU ERA, TUS REGLAS"></div>
+          <div class="ne-admin-field"><label for="ne-hero-eyebrow">TEXTO PEQUEÑO</label><input id="ne-hero-eyebrow" value="URBAN STREETWEAR ARGENTINA"></div>
+          <div class="ne-admin-field"><label for="ne-hero-button">TEXTO DEL BOTÓN</label><input id="ne-hero-button" value="EXPLORAR COLECCIÓN ↗"></div>
+        </div>
+        <h3 style="margin-top:24px">Secciones visibles</h3>
+        <div class="ne-admin-grid" style="margin-top:12px">
+          <label class="ne-admin-muted"><input id="ne-show-story" type="checkbox" checked> Mostrar sección Nuestra marca</label>
+          <label class="ne-admin-muted"><input id="ne-show-services" type="checkbox" checked> Mostrar información de servicios</label>
+        </div>
+        <div class="ne-admin-actions"><button class="ne-admin-btn" type="button" onclick="neSaveTheme()">GUARDAR Y PUBLICAR DISEÑO</button><button class="ne-admin-btn light" type="button" onclick="neResetTheme()">RESTABLECER</button></div>
         <p class="ne-admin-status" id="ne-admin-theme-status"></p>
       </section>
     </div>
@@ -1212,6 +1232,17 @@ function renderFavorites(){
   if(favoriteCount) favoriteCount.textContent=favorites.length;
 }
 
+function neCartToast(message){
+  let toast=document.getElementById("ne-cart-toast");
+  if(!toast){
+    toast=document.createElement("div");toast.id="ne-cart-toast";
+    toast.style.cssText="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:5000;background:#111;color:#fff;padding:13px 20px;border-radius:3px;font:600 12px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 8px 25px #0003;max-width:90vw;text-align:center";
+    document.body.appendChild(toast);
+  }
+  toast.textContent=message;toast.style.display="block";
+  clearTimeout(window.neCartToastTimer);
+  window.neCartToastTimer=setTimeout(()=>{toast.style.display="none";},2200);
+}
 function addToCart(id){
   const product=products.find(p=>p.id===id);
   const size=document.getElementById("size-"+id).value;
@@ -1243,7 +1274,7 @@ function addToCart(id){
 
   saveData();
   renderCart();
-  alert("Producto agregado al carrito.");
+  neCartToast("Producto agregado al carrito.");
 }
 
 function removeFromCart(index){
@@ -1596,28 +1627,101 @@ async function neAdminToggleActive(slug){
     neAdminMessage("ne-admin-product-status",p._active?"Producto quitado de la tienda.":"Producto activado nuevamente.");
   }catch(error){neAdminMessage("ne-admin-product-status",error.message||"No se pudo actualizar el producto.",true);}
 }
-function neApplyTheme(color){
+const NE_DEFAULT_THEME={
+  header:"#090909",hero:"#111111",page:"#f7f7f5",text:"#111111",
+  nav:"#ffffff",footer:"#090909",button:"#090909",cart:"#111111",
+  font:"Arial,Helvetica,sans-serif",titleSize:"normal",bodySize:"normal",
+  heroTitle:"UNA NUEVA\nFORMA DE VESTIR.",
+  heroSubtitle:"COLECCIÓN 001 / TU ERA, TUS REGLAS",
+  heroEyebrow:"URBAN STREETWEAR ARGENTINA",
+  heroButton:"EXPLORAR COLECCIÓN ↗",showStory:true,showServices:true
+};
+function neThemeValues(){
+  const value=id=>document.getElementById(id)?.value;
+  return {
+    header:value("ne-color-header")||NE_DEFAULT_THEME.header,
+    hero:value("ne-color-hero")||NE_DEFAULT_THEME.hero,
+    page:value("ne-color-page")||NE_DEFAULT_THEME.page,
+    text:value("ne-color-text")||NE_DEFAULT_THEME.text,
+    nav:value("ne-color-nav")||NE_DEFAULT_THEME.nav,
+    footer:value("ne-color-footer")||NE_DEFAULT_THEME.footer,
+    button:value("ne-color-button")||NE_DEFAULT_THEME.button,
+    cart:value("ne-color-cart")||NE_DEFAULT_THEME.cart,
+    font:value("ne-font-family")||NE_DEFAULT_THEME.font,
+    titleSize:value("ne-title-size")||"normal",
+    bodySize:value("ne-body-size")||"normal",
+    heroTitle:value("ne-hero-title")??NE_DEFAULT_THEME.heroTitle,
+    heroSubtitle:value("ne-hero-subtitle")??NE_DEFAULT_THEME.heroSubtitle,
+    heroEyebrow:value("ne-hero-eyebrow")??NE_DEFAULT_THEME.heroEyebrow,
+    heroButton:value("ne-hero-button")??NE_DEFAULT_THEME.heroButton,
+    showStory:!!document.getElementById("ne-show-story")?.checked,
+    showServices:!!document.getElementById("ne-show-services")?.checked
+  };
+}
+function neSetThemeFields(settings){
+  const v={...NE_DEFAULT_THEME,...(settings||{})};
+  const fields={
+    "ne-color-header":v.header,"ne-color-hero":v.hero,"ne-color-page":v.page,
+    "ne-color-text":v.text,"ne-color-nav":v.nav,"ne-color-footer":v.footer,
+    "ne-color-button":v.button,"ne-color-cart":v.cart,"ne-font-family":v.font,
+    "ne-title-size":v.titleSize,"ne-body-size":v.bodySize,
+    "ne-hero-title":String(v.heroTitle).replace(/\\n/g,"\n"),
+    "ne-hero-subtitle":v.heroSubtitle,"ne-hero-eyebrow":v.heroEyebrow,
+    "ne-hero-button":v.heroButton
+  };
+  Object.entries(fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});
+  const story=document.getElementById("ne-show-story"),services=document.getElementById("ne-show-services");
+  if(story)story.checked=v.showStory!==false;
+  if(services)services.checked=v.showServices!==false;
+}
+function neApplyTheme(settings){
+  const v={...NE_DEFAULT_THEME,...(settings||{})};
   let style=document.getElementById("ne-live-theme");
   if(!style){style=document.createElement("style");style.id="ne-live-theme";document.head.appendChild(style);}
-  style.textContent=`header,.hero,footer{background:${color}!important}`;
+  const titleScale={compact:"0.88",normal:"1",large:"1.14"}[v.titleSize]||"1";
+  const bodyScale={small:"0.92",normal:"1",large:"1.1"}[v.bodySize]||"1";
+  style.textContent=`
+    body{background:${v.page}!important;color:${v.text}!important;font-family:${v.font}!important;font-size:calc(16px * ${bodyScale})!important}
+    header{background:${v.header}!important}header nav a{color:${v.nav}!important}
+    .hero{background:${v.hero}!important}
+    .hero h1{font-size:calc(clamp(42px,8vw,85px) * ${titleScale})!important;white-space:pre-line}
+    footer{background:${v.footer}!important}
+    .buy,.checkout,.ne-admin-btn:not(.light){background:${v.button}!important;border-color:${v.button}!important}
+    .cart-section{background:${v.cart}!important}
+    #favoritos{background:${v.cart}!important;color:#f3f3f1!important}
+    #favoritos .section-top h2,#carrito .section-top h2{color:#fff!important}
+    #favoritos .page-subtitle,#favoritos .cart-empty,#carrito .page-subtitle,#carrito .cart-empty{color:#ddd!important}
+    #marca{display:${v.showStory===false?"none":"grid"}!important}
+    .service-strip{display:${v.showServices===false?"none":"grid"}!important}
+  `;
+  const hero=document.querySelector(".hero");
+  const h1=hero?.querySelector("h1"), subtitle=hero?.querySelector(".collection"), eyebrow=hero?.querySelector(".eyebrow"), button=hero?.querySelector("a");
+  if(h1)h1.textContent=String(v.heroTitle||"");
+  if(subtitle)subtitle.textContent=String(v.heroSubtitle||"");
+  if(eyebrow)eyebrow.textContent=String(v.heroEyebrow||"");
+  if(button)button.textContent=String(v.heroButton||"");
 }
-async function neLoadTheme(){
+async function neLoadTheme(showStatus=false){
   const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","theme").maybeSingle();
-  if(error){console.warn(error.message);return;}
-  const color=data?.value?.accent||"#090909";
-  const picker=document.getElementById("ne-theme-color");
-  if(picker)picker.value=color;
-  neApplyTheme(color);
+  if(error){console.warn(error.message);if(showStatus)neAdminMessage("ne-admin-theme-status",error.message,true);return;}
+  const settings={...NE_DEFAULT_THEME,...(data?.value||{})};
+  neSetThemeFields(settings);
+  neApplyTheme(settings);
 }
 async function neSaveTheme(){
   try{
     await neCheckAdmin();
-    const accent=document.getElementById("ne-theme-color").value;
-    const {error}=await neSupabase.from("site_settings").upsert({key:"theme",value:{accent},updated_at:new Date().toISOString()},{onConflict:"key"});
+    const settings=neThemeValues();
+    const {error}=await neSupabase.from("site_settings").upsert({key:"theme",value:settings,updated_at:new Date().toISOString()},{onConflict:"key"});
     if(error)throw error;
-    neApplyTheme(accent);
-    neAdminMessage("ne-admin-theme-status","Color guardado correctamente.");
-  }catch(error){neAdminMessage("ne-admin-theme-status",error.message||"No se pudo guardar el color.",true);}
+    neApplyTheme(settings);
+    neAdminMessage("ne-admin-theme-status","Diseño guardado y publicado. Los clientes verán los cambios al actualizar la tienda.");
+  }catch(error){neAdminMessage("ne-admin-theme-status",error.message||"No se pudo guardar el diseño.",true);}
+}
+function neResetTheme(){
+  neSetThemeFields(NE_DEFAULT_THEME);
+  neApplyTheme(NE_DEFAULT_THEME);
+  neAdminMessage("ne-admin-theme-status","Diseño restablecido en esta vista. Tocá GUARDAR Y PUBLICAR DISEÑO para confirmarlo.");
 }
 async function neStart(){
   if(neAdminMode){
