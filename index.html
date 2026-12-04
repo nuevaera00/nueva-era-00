@@ -1,4 +1,6 @@
 
+nueva_era_00_version_celular_optimizada.html
+100%
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -474,6 +476,106 @@ footer p{color:#aaa}
   .whatsapp-float,.product,.filters button,.buy,.add-cart,.checkout,.remove,.hero a,.favorite{transition:none}
 }
 
+
+/* AJUSTES EXCLUSIVOS PARA CELULARES */
+.mobile-bottom-nav{display:none}
+
+@media (max-width:750px){
+  /* Navegación inferior fija: siempre accesible sin volver arriba */
+  body{padding-bottom:68px}
+  .mobile-bottom-nav{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:2000;
+    min-height:64px;
+    padding:7px 5px max(7px, env(safe-area-inset-bottom));
+    background:rgba(8,8,8,.97);
+    border-top:1px solid #777;
+    box-shadow:0 -5px 20px rgba(0,0,0,.28);
+    backdrop-filter:blur(12px)
+  }
+  .mobile-bottom-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    color:#d5d7da;
+    text-decoration:none;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.5px
+  }
+  .mobile-bottom-nav a span{font-size:21px;line-height:1}
+  .mobile-bottom-nav a:active{color:#fff}
+
+  /* En celular se usa la barra inferior; se simplifica el encabezado */
+  header{padding:15px 18px;gap:10px}
+  header nav{display:none}
+  .logo{font-size:18px}
+
+  /* Más productos visibles y menos desplazamiento vertical */
+  .products{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px
+  }
+  .product{min-width:0}
+  .product-photo{height:clamp(135px,42vw,205px)}
+  .product-info{padding:11px 9px 0}
+  .product h3{font-size:13px;line-height:1.25}
+  .price{font-size:15px;margin-bottom:10px}
+  .category{font-size:9px}
+  .product select,.product input{
+    padding:8px 6px;
+    font-size:12px;
+    margin:0 0 8px
+  }
+  .product-actions{grid-template-columns:1fr;gap:6px}
+  .buy,.add-cart{padding:11px 5px;font-size:9px}
+  .favorite{width:34px;height:34px;top:8px;right:8px;font-size:22px}
+
+  /* Categorías desplazables de costado, no en varias filas */
+  .filters{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    gap:8px;
+    padding:2px 1px 10px;
+    margin-right:-2px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;white-space:nowrap;padding:10px 13px}
+
+  .catalog,.cart-section{padding:42px 5%}
+  .section-top{margin-bottom:20px}
+  .section-top h2{font-size:25px}
+  .section-top>p{font-size:10px}
+  .hero{min-height:340px;padding:55px 7%}
+  .hero h1{font-size:clamp(35px,9vw,58px)}
+  .brand-story{padding:42px 7%;gap:20px}
+  .service-item{padding:18px 14px}
+
+  /* WhatsApp queda arriba de la barra inferior y no la tapa */
+  .whatsapp-float{right:12px;bottom:78px;min-width:116px;padding:11px 13px}
+  .whatsapp-title{font-size:10px}
+  .whatsapp-subtitle{font-size:9px}
+  html{scroll-padding-top:12px;scroll-padding-bottom:75px}
+}
+
+@media (max-width:380px){
+  /* Mantener dos columnas incluso en teléfonos angostos */
+  .products{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .product-photo{height:clamp(125px,40vw,165px)}
+  .product-info{padding:9px 7px 0}
+  .product h3{font-size:12px}
+  .product-actions{grid-template-columns:1fr}
+  .filters button{font-size:10px;padding:9px 11px}
+}
+
 </style>
 </head>
 
@@ -491,6 +593,13 @@ footer p{color:#aaa}
     <a href="#contacto">CONTACTO</a>
   </nav>
 </header>
+<nav class="mobile-bottom-nav" aria-label="Navegación rápida">
+  <a href="#inicio"><span>⌂</span>INICIO</a>
+  <a href="#catalogo"><span>▦</span>CATÁLOGO</a>
+  <a href="#favoritos"><span>☆</span>FAVORITOS</a>
+  <a href="#carrito"><span>▣</span>CARRITO</a>
+</nav>
+
 
 <section class="hero" id="inicio">
 
