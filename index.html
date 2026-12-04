@@ -708,6 +708,47 @@ header nav a[data-page-link].active,.mobile-bottom-nav a[data-page-link].active{
 }
 @media(max-width:380px){.app-page .products{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 
+
+/* PANEL PRIVADO NUEVA ERA 00 */
+body.ne-admin-mode{background:#f2f2f0!important;color:#111!important}
+body.ne-admin-mode>*:not(#ne-admin-app){display:none!important}
+#ne-admin-app{display:none;min-height:100vh;background:#f2f2f0;color:#111;font-family:Arial,Helvetica,sans-serif;padding:24px}
+body.ne-admin-mode #ne-admin-app{display:block}
+.ne-admin-wrap{max-width:1120px;margin:0 auto}
+.ne-admin-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.ne-admin-brand{font-weight:900;letter-spacing:2px;font-size:20px}
+.ne-admin-brand span{color:#888}
+.ne-admin-panel{background:#fff;border:1px solid #ddd;padding:24px;border-radius:12px;margin-bottom:18px}
+.ne-admin-panel h2{font-size:19px;margin-bottom:16px}
+.ne-admin-muted{color:#666;font-size:13px;line-height:1.5}
+.ne-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ne-admin-field{display:flex;flex-direction:column;gap:6px}
+.ne-admin-field.full{grid-column:1/-1}
+.ne-admin-field label{font-size:12px;font-weight:700;letter-spacing:.5px}
+.ne-admin-field input,.ne-admin-field select,.ne-admin-field textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font:inherit;background:#fff;color:#111}
+.ne-admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ne-admin-btn{border:0;border-radius:7px;padding:12px 17px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+.ne-admin-btn.light{background:#e8e8e8;color:#111}
+.ne-admin-btn.danger{background:#9c2424}
+.ne-admin-btn:disabled{opacity:.55;cursor:wait}
+.ne-admin-status{margin-top:12px;font-size:13px;min-height:18px;color:#555}
+.ne-admin-products{display:grid;gap:10px}
+.ne-admin-product{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #e1e1e1;border-radius:8px;padding:12px}
+.ne-admin-product strong{display:block;margin-bottom:4px}
+.ne-admin-product small{color:#666}
+.ne-admin-product-actions{display:flex;gap:7px;flex-wrap:wrap}
+.ne-admin-product-actions button{padding:8px 10px;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+.ne-admin-login{max-width:420px;margin:8vh auto}
+.ne-admin-login input{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+.ne-admin-login label{font-size:12px;font-weight:700}
+.ne-admin-login .ne-admin-btn{width:100%}
+@media(max-width:650px){
+ #ne-admin-app{padding:14px}
+ .ne-admin-panel{padding:17px}
+ .ne-admin-grid{grid-template-columns:1fr}
+ .ne-admin-field.full{grid-column:auto}
+ .ne-admin-product{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 
@@ -843,6 +884,63 @@ header nav a[data-page-link].active,.mobile-bottom-nav a[data-page-link].active{
   <div class="image-lightbox-counter" id="image-lightbox-counter"></div>
 </div>
 
+
+<div id="ne-admin-app">
+  <div class="ne-admin-wrap">
+    <div class="ne-admin-top">
+      <div class="ne-admin-brand">NUEVA ERA <span>00</span> · ADMIN</div>
+      <button class="ne-admin-btn light" id="ne-admin-logout" type="button" style="display:none" onclick="neAdminLogout()">Cerrar sesión</button>
+    </div>
+    <section class="ne-admin-panel ne-admin-login" id="ne-admin-login">
+      <h2>Acceso privado</h2>
+      <p class="ne-admin-muted">Ingresá con tu cuenta autorizada para administrar la tienda.</p>
+      <form id="ne-admin-login-form">
+        <label for="ne-admin-email">CORREO</label>
+        <input id="ne-admin-email" type="email" autocomplete="username" required>
+        <label for="ne-admin-password">CONTRASEÑA</label>
+        <input id="ne-admin-password" type="password" autocomplete="current-password" required>
+        <button class="ne-admin-btn" type="submit">INGRESAR</button>
+      </form>
+      <p class="ne-admin-status" id="ne-admin-login-status"></p>
+    </section>
+    <div id="ne-admin-content" style="display:none">
+      <section class="ne-admin-panel">
+        <h2>Productos</h2>
+        <p class="ne-admin-muted">Podés cambiar precios, stock, talles, colores e imágenes. Para sacar un producto de la tienda, desactivalo.</p>
+        <div class="ne-admin-products" id="ne-admin-products" style="margin-top:16px"></div>
+      </section>
+      <section class="ne-admin-panel" id="ne-admin-editor">
+        <h2 id="ne-admin-form-title">Agregar producto</h2>
+        <form id="ne-admin-product-form">
+          <input id="ne-product-id" type="hidden">
+          <input id="ne-product-slug" type="hidden">
+          <div class="ne-admin-grid">
+            <div class="ne-admin-field"><label for="ne-product-name">NOMBRE</label><input id="ne-product-name" required maxlength="90"></div>
+            <div class="ne-admin-field"><label for="ne-product-category">CATEGORÍA</label><select id="ne-product-category"><option>Remeras</option><option>Buzos</option><option>Pantalones</option><option>Accesorios</option></select></div>
+            <div class="ne-admin-field"><label for="ne-product-price">PRECIO (ARS)</label><input id="ne-product-price" type="number" min="0" step="1" required></div>
+            <div class="ne-admin-field"><label for="ne-product-stock">STOCK</label><input id="ne-product-stock" type="number" min="0" step="1" required></div>
+            <div class="ne-admin-field"><label for="ne-product-sizes">TALLES (separados por coma)</label><input id="ne-product-sizes" placeholder="S, M, L, XL"></div>
+            <div class="ne-admin-field"><label for="ne-product-colors">COLORES (separados por coma)</label><input id="ne-product-colors" placeholder="Negro, Blanco"></div>
+            <div class="ne-admin-field full"><label for="ne-product-image">FOTOS DEL PRODUCTO</label><input id="ne-product-image" type="file" accept="image/*" multiple><small class="ne-admin-muted">Podés seleccionar varias fotos. Se guardarán en el almacenamiento de la tienda.</small></div>
+          </div>
+          <div class="ne-admin-actions">
+            <button class="ne-admin-btn" id="ne-product-save" type="submit">GUARDAR PRODUCTO</button>
+            <button class="ne-admin-btn light" type="button" onclick="neAdminNewProduct()">LIMPIAR</button>
+          </div>
+          <p class="ne-admin-status" id="ne-admin-product-status"></p>
+        </form>
+      </section>
+      <section class="ne-admin-panel">
+        <h2>Colores de la tienda</h2>
+        <p class="ne-admin-muted">Elegí el color principal que se usa en el encabezado y la portada.</p>
+        <div class="ne-admin-field" style="max-width:260px;margin-top:14px"><label for="ne-theme-color">COLOR PRINCIPAL</label><input id="ne-theme-color" type="color" value="#090909"></div>
+        <div class="ne-admin-actions"><button class="ne-admin-btn" type="button" onclick="neSaveTheme()">GUARDAR COLOR</button></div>
+        <p class="ne-admin-status" id="ne-admin-theme-status"></p>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
 
 
@@ -927,7 +1025,7 @@ if(lightbox){
 const whatsapp = "5492920340479";
 
 // EDITÁ AQUÍ TUS PRODUCTOS
-const products = [
+let products = [
   {
     id:"remera-urbana",
     name:"Remera urbana",
@@ -981,6 +1079,8 @@ const products = [
   
   }
 ];
+
+const neOriginalProducts = products.map(p => ({...p, sizes:[...(p.sizes||[])], colors:[...(p.colors||[])], images:[...(p.images||[])]}));
 
 let cart = JSON.parse(localStorage.getItem("ne00-cart") || "[]");
 let favorites = JSON.parse(localStorage.getItem("ne00-favorites") || "[]");
@@ -1290,10 +1390,246 @@ function checkoutCart(){
   openWhatsApp(message);
 }
 
-renderProducts();
-renderFavorites();
-renderCart();
-showView("catalog");
+
+// ===== ADMINISTRACIÓN PRIVADA NUEVA ERA 00 =====
+const NE_SUPABASE_URL = "https://ujdltyfqjtokoxgillzr.supabase.co";
+const NE_SUPABASE_KEY = "sb_publishable_gcI5d42tQIEGndzJToxxLA_hEsFt-zv";
+const neSupabase = window.supabase && window.supabase.createClient
+  ? window.supabase.createClient(NE_SUPABASE_URL, NE_SUPABASE_KEY)
+  : null;
+let neAdminProducts = [];
+const neAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+if (neAdminMode) document.body.classList.add("ne-admin-mode");
+
+function neAdminMessage(id, message, isError=false){
+  const el=document.getElementById(id);
+  if(el){el.textContent=message;el.style.color=isError?"#b3261e":"#555";}
+}
+function neEscape(value){
+  return String(value??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function neSlug(value){
+  return String(value||"producto").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"producto";
+}
+function neMergeProduct(row){
+  const original=neOriginalProducts.find(p=>p.id===row.slug)||{};
+  const pictures=Array.isArray(row.images)&&row.images.length?row.images:(original.images||[]);
+  return {
+    id:row.slug,
+    name:row.name,
+    category:row.category||"Remeras",
+    price:Number(row.price)||0,
+    stock:Number(row.stock)||0,
+    sizes:Array.isArray(row.sizes)&&row.sizes.length?row.sizes:(original.sizes||["S","M","L","XL"]),
+    colors:Array.isArray(row.colors)&&row.colors.length?row.colors:(original.colors||["Negro"]),
+    image:row.image||original.image||"",
+    images:pictures,
+    _dbId:row.id,
+    sort_order:row.sort_order,
+    _active:row.is_active!==false
+  };
+}
+async function neLoadProducts(){
+  if(!neSupabase)return;
+  const {data,error}=await neSupabase.from("products").select("*").order("sort_order",{ascending:true});
+  if(error){console.warn("No se pudieron cargar los productos de Supabase:",error.message);return;}
+  if(Array.isArray(data)){
+    neAdminProducts=data.map(neMergeProduct);
+    products=neAdminProducts.filter(p=>p._active);
+    refreshAll();
+  }
+}
+async function neCheckAdmin(){
+  if(!neSupabase)throw new Error("No se pudo cargar el sistema de administración. Recargá la página.");
+  const {data,error}=await neSupabase.rpc("is_admin");
+  if(error)throw error;
+  if(data!==true)throw new Error("Esta cuenta no tiene permiso de administrador.");
+}
+function neShowAdmin(){
+  document.getElementById("ne-admin-login").style.display="none";
+  document.getElementById("ne-admin-content").style.display="block";
+  document.getElementById("ne-admin-logout").style.display="inline-block";
+  neRenderAdminProducts();
+  neLoadTheme();
+}
+function neRenderAdminProducts(){
+  const box=document.getElementById("ne-admin-products");
+  if(!box)return;
+  const rows=[...neAdminProducts].sort((a,b)=>a.name.localeCompare(b.name));
+  box.innerHTML=rows.length?rows.map(p=>`
+    <div class="ne-admin-product">
+      <div><strong>${neEscape(p.name)} ${p._active?"":"· INACTIVO"}</strong><small>${neEscape(p.category)} · $${Number(p.price).toLocaleString("es-AR")} · Stock: ${p.stock}</small></div>
+      <div class="ne-admin-product-actions">
+        <button type="button" onclick="neAdminEditProduct('${neEscape(p.id)}')">Editar</button>
+        <button type="button" onclick="neAdminToggleActive('${neEscape(p.id)}')">${p._active?"Quitar":"Activar"}</button>
+      </div>
+    </div>`).join(""):'<p class="ne-admin-muted">Todavía no hay productos cargados.</p>';
+}
+function neAdminNewProduct(){
+  document.getElementById("ne-admin-product-form").reset();
+  document.getElementById("ne-product-id").value="";
+  document.getElementById("ne-product-slug").value="";
+  document.getElementById("ne-admin-form-title").textContent="Agregar producto";
+  neAdminMessage("ne-admin-product-status","");
+}
+function neAdminEditProduct(slug){
+  const p=neAdminProducts.find(x=>x.id===slug);
+  if(!p)return;
+  document.getElementById("ne-product-id").value=p._dbId||"";
+  document.getElementById("ne-product-slug").value=p.id;
+  document.getElementById("ne-product-name").value=p.name;
+  document.getElementById("ne-product-category").value=p.category;
+  document.getElementById("ne-product-price").value=p.price;
+  document.getElementById("ne-product-stock").value=p.stock;
+  document.getElementById("ne-product-sizes").value=(p.sizes||[]).join(", ");
+  document.getElementById("ne-product-colors").value=(p.colors||[]).join(", ");
+  document.getElementById("ne-product-image").value="";
+  document.getElementById("ne-admin-form-title").textContent="Editar producto";
+  document.getElementById("ne-admin-editor").scrollIntoView({behavior:"smooth"});
+  neAdminMessage("ne-admin-product-status","Si no elegís fotos nuevas, se conservan las actuales.");
+}
+async function neUploadImages(files, slug){
+  const urls=[];
+  for(const file of files){
+    if(!file.type.startsWith("image/"))continue;
+    if(file.size>8*1024*1024)throw new Error("Cada imagen debe pesar menos de 8 MB.");
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const path=`${slug}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+    const {error}=await neSupabase.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
+    if(error)throw error;
+    const {data}=neSupabase.storage.from("product-images").getPublicUrl(path);
+    urls.push(data.publicUrl);
+  }
+  return urls;
+}
+document.getElementById("ne-admin-login-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=event.currentTarget.querySelector("button[type=submit]");
+  button.disabled=true;
+  neAdminMessage("ne-admin-login-status","Verificando acceso...");
+  try{
+    if(!neSupabase)throw new Error("No se pudo cargar Supabase. Revisá tu conexión a internet.");
+    const email=document.getElementById("ne-admin-email").value.trim();
+    const password=document.getElementById("ne-admin-password").value;
+    const {error}=await neSupabase.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await neCheckAdmin();
+    await neLoadProducts();
+    neShowAdmin();
+  }catch(error){
+    if(neSupabase)await neSupabase.auth.signOut();
+    neAdminMessage("ne-admin-login-status",error.message||"No se pudo iniciar sesión.",true);
+  }finally{button.disabled=false;}
+});
+async function neAdminLogout(){
+  if(neSupabase)await neSupabase.auth.signOut();
+  window.location.href=window.location.pathname;
+}
+document.getElementById("ne-admin-product-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=document.getElementById("ne-product-save");
+  button.disabled=true;
+  neAdminMessage("ne-admin-product-status","Guardando producto...");
+  try{
+    await neCheckAdmin();
+    const oldSlug=document.getElementById("ne-product-slug").value;
+    const name=document.getElementById("ne-product-name").value.trim();
+    const slug=oldSlug||`${neSlug(name)}-${Date.now().toString().slice(-5)}`;
+    const existing=neOriginalProducts.find(p=>p.id===slug)||neAdminProducts.find(p=>p.id===slug)||{};
+    const current=neAdminProducts.find(p=>p.id===slug)||existing;
+    const files=[...document.getElementById("ne-product-image").files];
+    let images=current.images||[];
+    if(files.length)images=await neUploadImages(files,slug);
+    const firstImage=images[0]||current.image||"";
+    const payload={
+      slug,name,
+      category:document.getElementById("ne-product-category").value,
+      price:Number(document.getElementById("ne-product-price").value),
+      stock:Number(document.getElementById("ne-product-stock").value),
+      sizes:document.getElementById("ne-product-sizes").value.split(",").map(x=>x.trim()).filter(Boolean).length
+        ? document.getElementById("ne-product-sizes").value.split(",").map(x=>x.trim()).filter(Boolean) : ["S","M","L","XL"],
+      colors:document.getElementById("ne-product-colors").value.split(",").map(x=>x.trim()).filter(Boolean).length
+        ? document.getElementById("ne-product-colors").value.split(",").map(x=>x.trim()).filter(Boolean) : ["Negro"],
+      image:firstImage,
+      images,
+      is_active:true,
+      sort_order:current.sort_order??99,
+      updated_at:new Date().toISOString()
+    };
+    if(!Number.isFinite(payload.price)||payload.price<0||!Number.isInteger(payload.stock)||payload.stock<0)throw new Error("Revisá el precio y el stock.");
+    let result;
+    if(document.getElementById("ne-product-id").value){
+      result=await neSupabase.from("products").update(payload).eq("id",document.getElementById("ne-product-id").value);
+    }else{
+      result=await neSupabase.from("products").upsert(payload,{onConflict:"slug"});
+    }
+    if(result.error)throw result.error;
+    await neLoadProducts();
+    neRenderAdminProducts();
+    neAdminNewProduct();
+    neAdminMessage("ne-admin-product-status","Producto guardado correctamente.");
+  }catch(error){neAdminMessage("ne-admin-product-status",error.message||"No se pudo guardar.",true);}
+  finally{button.disabled=false;}
+});
+async function neAdminToggleActive(slug){
+  const p=neAdminProducts.find(x=>x.id===slug);
+  if(!p)return;
+  const action=p._active?"quitar de":"volver a mostrar en";
+  if(!confirm(`¿Querés ${action} la tienda este producto?`))return;
+  try{
+    await neCheckAdmin();
+    const {error}=await neSupabase.from("products").update({is_active:!p._active,updated_at:new Date().toISOString()}).eq("slug",slug);
+    if(error)throw error;
+    await neLoadProducts();
+    neRenderAdminProducts();
+    neAdminMessage("ne-admin-product-status",p._active?"Producto quitado de la tienda.":"Producto activado nuevamente.");
+  }catch(error){neAdminMessage("ne-admin-product-status",error.message||"No se pudo actualizar el producto.",true);}
+}
+function neApplyTheme(color){
+  let style=document.getElementById("ne-live-theme");
+  if(!style){style=document.createElement("style");style.id="ne-live-theme";document.head.appendChild(style);}
+  style.textContent=`header,.hero,footer{background:${color}!important}`;
+}
+async function neLoadTheme(){
+  const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","theme").maybeSingle();
+  if(error){console.warn(error.message);return;}
+  const color=data?.value?.accent||"#090909";
+  const picker=document.getElementById("ne-theme-color");
+  if(picker)picker.value=color;
+  neApplyTheme(color);
+}
+async function neSaveTheme(){
+  try{
+    await neCheckAdmin();
+    const accent=document.getElementById("ne-theme-color").value;
+    const {error}=await neSupabase.from("site_settings").upsert({key:"theme",value:{accent},updated_at:new Date().toISOString()},{onConflict:"key"});
+    if(error)throw error;
+    neApplyTheme(accent);
+    neAdminMessage("ne-admin-theme-status","Color guardado correctamente.");
+  }catch(error){neAdminMessage("ne-admin-theme-status",error.message||"No se pudo guardar el color.",true);}
+}
+async function neStart(){
+  if(neAdminMode){
+    try{
+      if(!neSupabase)throw new Error("No se pudo cargar Supabase. Revisá tu conexión a internet.");
+      const {data:{session}}=await neSupabase.auth.getSession();
+      if(session){await neCheckAdmin();await neLoadProducts();neShowAdmin();}
+    }catch(error){
+      if(neSupabase)await neSupabase.auth.signOut();
+      neAdminMessage("ne-admin-login-status",error.message||"No se pudo validar la sesión.",true);
+    }
+    return;
+  }
+  await neLoadProducts();
+  await neLoadTheme();
+  renderProducts();
+  renderFavorites();
+  renderCart();
+  showView("catalog");
+}
+neStart();
+// ===== FIN ADMINISTRACIÓN PRIVADA =====
+
 
 </script>
 
