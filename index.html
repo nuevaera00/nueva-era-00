@@ -1,6 +1,5 @@
 
-nueva_era_00_diseno_urbano_plateado.html
-100%
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -450,6 +449,32 @@ footer p{color:#aaa}
  .service-item:last-child{border-bottom:0}
 }
 
+
+
+/* CONTACTO DIRECTO Y MOVIMIENTO SUTIL AL PASAR EL PUNTERO */
+.whatsapp-float{
+  position:fixed;right:24px;bottom:24px;z-index:1000;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
+  min-width:154px;padding:16px 19px;text-decoration:none;
+  background:#bfc2c6;color:#090909;border:1px solid #e2e3e5;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.whatsapp-title{font-size:12px;font-weight:900;letter-spacing:2px}
+.whatsapp-subtitle{font-size:10px;font-weight:700;letter-spacing:1.4px}
+.whatsapp-float:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.38);background:#e1e2e4}
+.product,.filters button,.buy,.add-cart,.checkout,.remove,.hero a,.favorite{
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease,border-color .22s ease;
+}
+.product:hover{transform:translateY(-5px)}
+.filters button:hover,.buy:hover,.add-cart:hover,.checkout:hover,.remove:hover,.hero a:hover,.favorite:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+@media(max-width:750px){
+  .whatsapp-float{right:14px;bottom:14px;min-width:132px;padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .whatsapp-float,.product,.filters button,.buy,.add-cart,.checkout,.remove,.hero a,.favorite{transition:none}
+}
+
 </style>
 </head>
 
@@ -550,6 +575,11 @@ footer p{color:#aaa}
 
 </section>
 
+<a class="whatsapp-float" href="https://wa.me/5492920340479" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <span class="whatsapp-title">WHATSAPP</span>
+  <span class="whatsapp-subtitle">ESCRIBINOS ↗</span>
+</a>
+
 <footer id="contacto">
   <h2>NUEVA ERA 00</h2>
   <p>URBAN STREETWEAR</p>
@@ -560,7 +590,7 @@ footer p{color:#aaa}
 <script>
 
 // COLOCÁ TU WHATSAPP CON CÓDIGO DE PAÍS.
-const whatsapp = "549XXXXXXXXXX";
+const whatsapp = "5492920340479";
 
 // EDITÁ AQUÍ TUS PRODUCTOS
 const products = [
@@ -791,8 +821,8 @@ function refreshAll(){
 }
 
 function openWhatsApp(message){
-  if(whatsapp==="5492920340479"){
-    alert("Primero tenés que configurar tu número de WhatsApp en el código.");
+  if(!whatsapp){
+    alert("No se pudo abrir WhatsApp. Revisá el número de contacto.");
     return;
   }
 
@@ -878,4 +908,3 @@ renderCart();
 
 </body>
 </html>
-Mostrando nueva_era_00_diseno_urbano_plateado.html
