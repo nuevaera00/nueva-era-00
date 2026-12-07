@@ -1,4 +1,7 @@
 
+index_nueva_era_admin_actualizado_2.html
+100%
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -959,6 +962,19 @@ body.ne-admin-mode .ne-admin-top{margin:0 0 14px;padding:8px 12px}
         </div>
         <aside class="ne-builder-properties">
           <div class="ne-properties-head"><span>PROPIEDADES</span><span class="ne-live-dot">● EN VIVO</span></div>
+          <div class="ne-property-group" id="ne-selected-editor">
+            <h3>Elemento seleccionado</h3>
+            <p id="ne-selected-name" style="font-size:12px;color:#687080">Tocá cualquier elemento de la vista previa para editarlo individualmente.</p>
+            <label for="ne-el-text-color">Color del texto</label><input id="ne-el-text-color" type="color" value="#111111">
+            <label for="ne-el-bg-color">Color de fondo</label><input id="ne-el-bg-color" type="color" value="#ffffff">
+            <label for="ne-el-font-size">Tamaño de letra</label><input id="ne-el-font-size" type="number" min="8" max="120" value="16">
+            <label for="ne-el-font-family">Tipografía</label><select id="ne-el-font-family"><option value="inherit">Heredar</option><option value="Arial, sans-serif">Arial</option><option value="Montserrat, sans-serif">Montserrat</option><option value="Oswald, sans-serif">Oswald</option><option value="Georgia, serif">Georgia</option><option value="Roboto, sans-serif">Roboto</option></select>
+            <label for="ne-el-font-weight">Grosor</label><select id="ne-el-font-weight"><option value="inherit">Heredar</option><option value="400">Normal</option><option value="500">Medio</option><option value="600">Seminegrita</option><option value="700">Negrita</option><option value="900">Extra negrita</option></select>
+            <label for="ne-el-text-align">Alineación</label><select id="ne-el-text-align"><option value="inherit">Heredar</option><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select>
+            <label for="ne-el-padding">Espaciado interno (px)</label><input id="ne-el-padding" type="number" min="0" max="100" value="0">
+            <label for="ne-el-radius">Redondeo de bordes (px)</label><input id="ne-el-radius" type="number" min="0" max="100" value="0">
+            <button type="button" class="ne-admin-btn light" onclick="neClearSelectedStyle()">Quitar cambios de este elemento</button>
+          </div>
           <div class="ne-property-group">
             <h3>Texto principal</h3>
             <label for="ne-hero-title">Editá el texto (se actualiza al escribir)</label>
@@ -1694,7 +1710,7 @@ const NE_DEFAULT_THEME={
   heroTitle:"UNA NUEVA\nFORMA DE VESTIR.",heroNewColor:"#ffffff",heroFormColor:"#718ba8",
   heroSubtitle:"COLECCIÓN 001 / TU ERA, TUS REGLAS",
   heroEyebrow:"URBAN STREETWEAR ARGENTINA",
-  heroButton:"EXPLORAR COLECCIÓN ↗",showStory:true,showServices:true
+  heroButton:"EXPLORAR COLECCIÓN ↗",showStory:true,showServices:true,elementStyles:{}
 };
 function neThemeValues(){
   const value=id=>document.getElementById(id)?.value;
@@ -1716,7 +1732,8 @@ function neThemeValues(){
     heroEyebrow:value("ne-hero-eyebrow")??NE_DEFAULT_THEME.heroEyebrow,
     heroButton:value("ne-hero-button")??NE_DEFAULT_THEME.heroButton,
     showStory:!!document.getElementById("ne-show-story")?.checked,
-    showServices:!!document.getElementById("ne-show-services")?.checked
+    showServices:!!document.getElementById("ne-show-services")?.checked,
+    elementStyles:window.neElementStyles||{}
   };
 }
 function neSetThemeFields(settings){
@@ -1738,6 +1755,7 @@ function neSetThemeFields(settings){
 }
 function neApplyTheme(settings){
   const v={...NE_DEFAULT_THEME,...(settings||{})};
+  window.neElementStyles=v.elementStyles||window.neElementStyles||{};
   let style=document.getElementById("ne-live-theme");
   if(!style){style=document.createElement("style");style.id="ne-live-theme";document.head.appendChild(style);}
   const titleScale={compact:"0.88",normal:"1",large:"1.14"}[v.titleSize]||"1";
@@ -1756,6 +1774,20 @@ function neApplyTheme(settings){
     #marca{display:${v.showStory===false?"none":"grid"}!important}
     .service-strip{display:${v.showServices===false?"none":"grid"}!important}
   `;
+  let custom=document.getElementById("ne-element-custom-styles");
+  if(!custom){custom=document.createElement("style");custom.id="ne-element-custom-styles";document.head.appendChild(custom);}
+  custom.textContent=`.ne-editor-picked{outline:2px solid #718ba8!important;outline-offset:2px!important}`+'\n'+Object.entries(window.neElementStyles||{}).map(([selector,o])=>{
+    const rules=[];
+    if(o.color)rules.push(`color:${o.color}!important`);
+    if(o.backgroundColor)rules.push(`background-color:${o.backgroundColor}!important`);
+    if(o.fontSize)rules.push(`font-size:${o.fontSize}px!important`);
+    if(o.fontFamily&&o.fontFamily!=='inherit')rules.push(`font-family:${o.fontFamily}!important`);
+    if(o.fontWeight&&o.fontWeight!=='inherit')rules.push(`font-weight:${o.fontWeight}!important`);
+    if(o.textAlign&&o.textAlign!=='inherit')rules.push(`text-align:${o.textAlign}!important`);
+    if(o.padding!==undefined)rules.push(`padding:${o.padding}px!important`);
+    if(o.borderRadius!==undefined)rules.push(`border-radius:${o.borderRadius}px!important`);
+    try{return rules.length?`${selector}{${rules.join(';')}}`:''}catch(e){return '';}
+  }).join('\n');
   const hero=document.querySelector(".hero");
   const h1=hero?.querySelector("h1"), subtitle=hero?.querySelector(".collection"), eyebrow=hero?.querySelector(".eyebrow"), button=hero?.querySelector("a");
   if(h1){
@@ -1774,8 +1806,18 @@ function neSendPreviewTheme(){const frame=document.getElementById('ne-store-prev
 function neInitLiveEditor(){const frame=document.getElementById('ne-store-preview');if(frame&&!frame.dataset.ready){const u=new URL(location.href);u.searchParams.delete('admin');u.searchParams.set('nepreview','1');frame.src=u.toString();frame.addEventListener('load',()=>{frame.dataset.ready='1';neSendPreviewTheme();});}['ne-hero-title','ne-hero-new-color','ne-hero-form-color','ne-hero-subtitle','ne-hero-eyebrow','ne-hero-button','ne-color-header','ne-color-hero','ne-color-page','ne-color-text','ne-color-nav','ne-color-footer','ne-color-button','ne-color-cart','ne-font-family','ne-title-size','ne-body-size','ne-show-story','ne-show-services'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.liveBound){el.addEventListener('input',neSendPreviewTheme);el.addEventListener('change',neSendPreviewTheme);el.dataset.liveBound='1';}});}
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='NE_LIVE_THEME_REQUEST')return;neSendPreviewTheme();});
 
-window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='NE_LIVE_THEME')return;neApplyTheme(event.data.settings||{});});
-if(new URLSearchParams(location.search).get('nepreview')==='1')window.addEventListener('load',()=>{try{window.parent.postMessage({type:'NE_LIVE_THEME_REQUEST'},location.origin);}catch(e){}});
+let neSelectedSelector='';
+function neSelectedStyleValues(){const val=id=>document.getElementById(id)?.value;return {color:val('ne-el-text-color'),backgroundColor:val('ne-el-bg-color'),fontSize:val('ne-el-font-size'),fontFamily:val('ne-el-font-family'),fontWeight:val('ne-el-font-weight'),textAlign:val('ne-el-text-align'),padding:val('ne-el-padding'),borderRadius:val('ne-el-radius')};}
+function neUpdateSelectedStyle(){if(!neSelectedSelector)return;const raw=neSelectedStyleValues(),o={};Object.entries(raw).forEach(([k,v])=>{if(v!==''&&v!==null&&v!==undefined)o[k]=['fontSize','padding','borderRadius'].includes(k)?Number(v):v;});window.neElementStyles=window.neElementStyles||{};window.neElementStyles[neSelectedSelector]=o;const f=document.getElementById('ne-store-preview');f?.contentWindow?.postMessage({type:'NE_ELEMENT_STYLE',selector:neSelectedSelector,style:o},location.origin);}
+function neClearSelectedStyle(){if(!neSelectedSelector)return;delete (window.neElementStyles||{})[neSelectedSelector];neSendPreviewTheme();}
+function neHandleElementSelected(d){neSelectedSelector=d.selector||'';const name=document.getElementById('ne-selected-name');if(name)name.textContent=d.label||'Elemento seleccionado';const o=d.style||{};const hex=v=>{if(!v)return '#ffffff';if(v.startsWith('#'))return v;const m=v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);return m?'#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join(''):'#ffffff';};const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=v;};set('ne-el-text-color',hex(o.color));set('ne-el-bg-color',hex(o.backgroundColor));set('ne-el-font-size',parseInt(o.fontSize)||16);set('ne-el-font-family','inherit');set('ne-el-font-weight',o.fontWeight||'inherit');set('ne-el-text-align',o.textAlign||'inherit');set('ne-el-padding',parseInt(o.padding)||0);set('ne-el-radius',parseInt(o.borderRadius)||0);}
+['ne-el-text-color','ne-el-bg-color','ne-el-font-size','ne-el-font-family','ne-el-font-weight','ne-el-text-align','ne-el-padding','ne-el-radius'].forEach(id=>{const el=document.getElementById(id);el?.addEventListener('input',neUpdateSelectedStyle);el?.addEventListener('change',neUpdateSelectedStyle);});
+window.addEventListener('message',event=>{if(event.origin!==location.origin)return;if(event.data?.type==='NE_LIVE_THEME'){neApplyTheme(event.data.settings||{});return;}if(event.data?.type==='NE_ELEMENT_SELECTED'){neHandleElementSelected(event.data);return;}});
+if(new URLSearchParams(location.search).get('nepreview')==='1')window.addEventListener('load',()=>{
+  try{window.parent.postMessage({type:'NE_LIVE_THEME_REQUEST'},location.origin);}catch(e){}
+  document.addEventListener('click',e=>{const el=e.target.closest('body *');if(!el||el.closest('#ne-admin-root'))return;e.preventDefault();e.stopPropagation();document.querySelectorAll('.ne-editor-picked').forEach(x=>x.classList.remove('ne-editor-picked'));el.classList.add('ne-editor-picked');let selector='';if(el.id)selector='#'+CSS.escape(el.id);else{const parts=[];let n=el;while(n&&n!==document.body){let part=n.tagName.toLowerCase();if(n.classList.length)part+='.'+[...n.classList].slice(0,2).map(c=>CSS.escape(c)).join('.');else{const siblings=[...n.parentElement.children].filter(x=>x.tagName===n.tagName);if(siblings.length>1)part+=`:nth-of-type(${siblings.indexOf(n)+1})`;}parts.unshift(part);n=n.parentElement;}selector='body > '+parts.join(' > ');}const cs=getComputedStyle(el);window.parent.postMessage({type:'NE_ELEMENT_SELECTED',selector,label:(el.innerText||el.getAttribute('aria-label')||el.tagName).trim().slice(0,70),style:{color:cs.color,backgroundColor:cs.backgroundColor,fontSize:cs.fontSize,fontWeight:cs.fontWeight,textAlign:cs.textAlign,padding:cs.padding,borderRadius:cs.borderRadius}},location.origin);},true);
+});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='NE_ELEMENT_STYLE')return;const el=document.querySelector(e.data.selector);if(!el)return;let st=document.getElementById('ne-element-live-selection');if(!st){st=document.createElement('style');st.id='ne-element-live-selection';document.head.appendChild(st);}const o=e.data.style||{};const r=[];if(o.color)r.push(`color:${o.color}!important`);if(o.backgroundColor)r.push(`background-color:${o.backgroundColor}!important`);if(o.fontSize)r.push(`font-size:${o.fontSize}px!important`);if(o.fontFamily&&o.fontFamily!=='inherit')r.push(`font-family:${o.fontFamily}!important`);if(o.fontWeight&&o.fontWeight!=='inherit')r.push(`font-weight:${o.fontWeight}!important`);if(o.textAlign&&o.textAlign!=='inherit')r.push(`text-align:${o.textAlign}!important`);if(o.padding!==undefined)r.push(`padding:${o.padding}px!important`);if(o.borderRadius!==undefined)r.push(`border-radius:${o.borderRadius}px!important`);st.textContent=e.data.selector+'{'+r.join(';')+'}';});
 
 async function neLoadTheme(showStatus=false){
   const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","theme").maybeSingle();
@@ -1826,3 +1868,4 @@ neStart();
 
 </body>
 </html>
+Mostrando index_nueva_era_admin_actualizado_2.html
