@@ -819,6 +819,18 @@ body:not(.ne-admin-mode) #carrito.cart-section .cart-total{
   border-top:1px solid #d0d0d0 !important;
 }
 
+
+/* Editor: modos separados y administrador de fotos */
+.ne-builder-stagebar{flex-wrap:wrap}
+.ne-mode-switch,.ne-device-switch{display:flex;gap:7px;flex-wrap:wrap}
+#ne-mode-view.active{background:#fff;color:#171717;border-color:#171717;box-shadow:inset 0 0 0 1px #171717}
+#ne-mode-edit.active{background:#20252d;color:#fff;border-color:#20252d}
+.ne-product-image-manager{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.ne-product-image-card{width:112px;border:1px solid #ddd;border-radius:8px;padding:6px;background:#fafafa}
+.ne-product-image-card img{width:100%;height:104px;object-fit:contain;background:#fff;display:block;border-radius:5px}
+.ne-product-image-card button{width:100%;margin-top:6px;border:1px solid #bbb;border-radius:5px;background:#fff;padding:6px;font-size:11px;cursor:pointer}
+.ne-preview-workspace.view-mode{background:#e5e7eb}
+.ne-preview-workspace.view-mode #ne-store-preview{box-shadow:0 8px 30px #0002}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -985,7 +997,7 @@ body:not(.ne-admin-mode) #carrito.cart-section .cart-total{
           <p class="ne-builder-tip">Los cambios se ven en la vista previa mientras editás. Publicalos cuando estés conforme.</p>
         </aside>
         <div class="ne-builder-stage">
-          <div class="ne-builder-stagebar"><strong>Vista previa de la tienda</strong><div><button type="button" class="ne-view-btn active" id="ne-view-pc" onclick="neSetPreviewMode('pc')">PC</button><button type="button" class="ne-view-btn" id="ne-view-mobile" onclick="neSetPreviewMode('mobile')">Celular</button></div></div>
+          <div class="ne-builder-stagebar"><div class="ne-mode-switch"><button type="button" class="ne-view-btn" id="ne-mode-view" onclick="neSetEditorMode('view')">VER TIENDA</button><button type="button" class="ne-view-btn active" id="ne-mode-edit" onclick="neSetEditorMode('edit')">EDITAR</button></div><div class="ne-device-switch"><button type="button" class="ne-view-btn active" id="ne-view-pc" onclick="neSetPreviewMode('pc')">PC</button><button type="button" class="ne-view-btn" id="ne-view-mobile" onclick="neSetPreviewMode('mobile')">Celular</button></div></div>
           <div class="ne-preview-workspace" id="ne-preview-workspace"><iframe id="ne-store-preview" title="Vista previa en vivo de NUEVA ERA 00" loading="eager"></iframe></div>
           <div class="ne-preview-foot"><span id="ne-preview-size">Escritorio · vista horizontal</span><span>Vista previa privada · todavía sin publicar</span></div>
         </div>
@@ -1062,7 +1074,7 @@ FORMA DE VESTIR.</textarea>
             <div class="ne-admin-field"><label for="ne-product-stock">STOCK</label><input id="ne-product-stock" type="number" min="0" step="1" required></div>
             <div class="ne-admin-field"><label for="ne-product-sizes">TALLES (separados por coma)</label><input id="ne-product-sizes" placeholder="S, M, L, XL"></div>
             <div class="ne-admin-field"><label for="ne-product-colors">COLORES (separados por coma)</label><input id="ne-product-colors" placeholder="Negro, Blanco"></div>
-            <div class="ne-admin-field full"><label for="ne-product-image">FOTOS DEL PRODUCTO</label><input id="ne-product-image" type="file" accept="image/*" multiple><small class="ne-admin-muted">Podés seleccionar varias fotos. Se guardarán en el almacenamiento de la tienda.</small></div>
+            <div class="ne-admin-field full"><label for="ne-product-image">FOTOS DEL PRODUCTO</label><div id="ne-product-image-manager" class="ne-product-image-manager"><p class="ne-admin-muted">Todavía no hay fotos cargadas para este producto.</p></div><input id="ne-product-image" type="file" accept="image/*" multiple><small class="ne-admin-muted">Podés agregar varias fotos desde tu computadora. También podés quitar fotos existentes sin eliminar el producto.</small></div>
           </div>
           <div class="ne-admin-actions">
             <button class="ne-admin-btn" id="ne-product-save" type="submit">GUARDAR PRODUCTO</button>
@@ -1597,6 +1609,7 @@ function neShowAdmin(){
   document.getElementById("ne-admin-logout").style.display="inline-block";
   neRenderAdminProducts();
   neInitLiveEditor();
+  neSetEditorMode("edit");
   neLoadTheme().then(()=>neSendPreviewTheme());
 }
 function neRenderAdminProducts(){
@@ -1612,7 +1625,14 @@ function neRenderAdminProducts(){
       </div>
     </div>`).join(""):'<p class="ne-admin-muted">Todavía no hay productos cargados.</p>';
 }
+let neProductImagesDraft=[];
+function neRenderProductImageManager(){
+  const box=document.getElementById('ne-product-image-manager');if(!box)return;
+  box.innerHTML=neProductImagesDraft.length?neProductImagesDraft.map((url,index)=>`<div class="ne-product-image-card"><img src="${neEscape(url)}" alt="Foto ${index+1}"><button type="button" onclick="neRemoveProductImage(${index})">Quitar foto</button></div>`).join(''):'<p class="ne-admin-muted">No hay fotos cargadas. Podés agregar nuevas abajo.</p>';
+}
+function neRemoveProductImage(index){neProductImagesDraft.splice(index,1);neRenderProductImageManager();}
 function neAdminNewProduct(){
+  neProductImagesDraft=[];neRenderProductImageManager();
   document.getElementById("ne-admin-product-form").reset();
   document.getElementById("ne-product-id").value="";
   document.getElementById("ne-product-slug").value="";
@@ -1631,6 +1651,7 @@ function neAdminEditProduct(slug){
   document.getElementById("ne-product-sizes").value=(p.sizes||[]).join(", ");
   document.getElementById("ne-product-colors").value=(p.colors||[]).join(", ");
   document.getElementById("ne-product-image").value="";
+  neProductImagesDraft=[...(p.images||((p.image)?[p.image]:[]))];neRenderProductImageManager();
   document.getElementById("ne-admin-form-title").textContent="Editar producto";
   document.getElementById("ne-admin-editor").scrollIntoView({behavior:"smooth"});
   neAdminMessage("ne-admin-product-status","Si no elegís fotos nuevas, se conservan las actuales.");
@@ -1685,8 +1706,8 @@ document.getElementById("ne-admin-product-form").addEventListener("submit",async
     const existing=neOriginalProducts.find(p=>p.id===slug)||neAdminProducts.find(p=>p.id===slug)||{};
     const current=neAdminProducts.find(p=>p.id===slug)||existing;
     const files=[...document.getElementById("ne-product-image").files];
-    let images=current.images||[];
-    if(files.length)images=await neUploadImages(files,slug);
+    let images=[...neProductImagesDraft];
+    if(files.length)images=images.concat(await neUploadImages(files,slug));
     const firstImage=images[0]||current.image||"";
     const payload={
       slug,name,
@@ -1829,10 +1850,23 @@ function neApplyTheme(settings){
   if(eyebrow)eyebrow.textContent=String(v.heroEyebrow||"");
   if(button)button.textContent=String(v.heroButton||"");
 }
+let neEditorMode='edit';
+function neSetEditorMode(mode){
+  neEditorMode=mode==='view'?'view':'edit';
+  const view=document.getElementById('ne-mode-view'),edit=document.getElementById('ne-mode-edit'),workspace=document.getElementById('ne-preview-workspace'),properties=document.querySelector('.ne-builder-properties'),tools=document.querySelector('.ne-builder-tools');
+  view?.classList.toggle('active',neEditorMode==='view');edit?.classList.toggle('active',neEditorMode==='edit');
+  workspace?.classList.toggle('view-mode',neEditorMode==='view');
+  if(properties)properties.style.display=neEditorMode==='view'?'none':'';
+  if(tools)tools.style.display=neEditorMode==='view'?'none':'';
+  const frame=document.getElementById('ne-store-preview');
+  try{frame?.contentWindow?.postMessage({type:'NE_EDITOR_MODE',mode:neEditorMode},location.origin);}catch(e){}
+  const foot=document.querySelector('.ne-preview-foot span:last-child');
+  if(foot)foot.textContent=neEditorMode==='view'?'Modo cliente · podés navegar y probar el carrito':'Modo edición · seleccioná elementos para modificarlos';
+}
 function neBuilderSelect(section,button){document.querySelectorAll('.ne-builder-tool').forEach(x=>x.classList.remove('active'));button?.classList.add('active');const target=section==='type'?'ne-font-family':section==='colors'?'ne-hero-form-color':section==='sections'?'ne-show-story':'ne-hero-title';document.getElementById(target)?.focus();}
 function neSetPreviewMode(mode){const area=document.getElementById('ne-preview-workspace');const pc=document.getElementById('ne-view-pc'),mobile=document.getElementById('ne-view-mobile');if(!area)return;area.classList.toggle('mobile-preview',mode==='mobile');pc?.classList.toggle('active',mode==='pc');mobile?.classList.toggle('active',mode==='mobile');const label=document.getElementById('ne-preview-size');if(label)label.textContent=mode==='pc'?'Escritorio · vista horizontal':'Celular · vista vertical';}
 function neSendPreviewTheme(){const frame=document.getElementById('ne-store-preview');if(!frame?.contentWindow)return;try{frame.contentWindow.postMessage({type:'NE_LIVE_THEME',settings:neThemeValues()},location.origin);}catch(e){}}
-function neInitLiveEditor(){const frame=document.getElementById('ne-store-preview');if(frame&&!frame.dataset.ready){const u=new URL(location.href);u.searchParams.delete('admin');u.searchParams.set('nepreview','1');frame.src=u.toString();frame.addEventListener('load',()=>{frame.dataset.ready='1';neSendPreviewTheme();});}['ne-hero-title','ne-hero-new-color','ne-hero-form-color','ne-hero-subtitle','ne-hero-eyebrow','ne-hero-button','ne-color-header','ne-color-hero','ne-color-page','ne-color-text','ne-color-nav','ne-color-footer','ne-color-button','ne-color-cart','ne-font-family','ne-title-size','ne-body-size','ne-show-story','ne-show-services'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.liveBound){el.addEventListener('input',neSendPreviewTheme);el.addEventListener('change',neSendPreviewTheme);el.dataset.liveBound='1';}});}
+function neInitLiveEditor(){const frame=document.getElementById('ne-store-preview');if(frame&&!frame.dataset.ready){const u=new URL(location.href);u.searchParams.delete('admin');u.searchParams.set('nepreview','1');frame.src=u.toString();frame.addEventListener('load',()=>{frame.dataset.ready='1';neSendPreviewTheme();frame.contentWindow.postMessage({type:'NE_EDITOR_MODE',mode:neEditorMode},location.origin);});}['ne-hero-title','ne-hero-new-color','ne-hero-form-color','ne-hero-subtitle','ne-hero-eyebrow','ne-hero-button','ne-color-header','ne-color-hero','ne-color-page','ne-color-text','ne-color-nav','ne-color-footer','ne-color-button','ne-color-cart','ne-font-family','ne-title-size','ne-body-size','ne-show-story','ne-show-services'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.liveBound){el.addEventListener('input',neSendPreviewTheme);el.addEventListener('change',neSendPreviewTheme);el.dataset.liveBound='1';}});}
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='NE_LIVE_THEME_REQUEST')return;neSendPreviewTheme();});
 
 let neSelectedSelector='';
@@ -1844,9 +1878,9 @@ function neHandleElementSelected(d){neSelectedSelector=d.selector||'';const name
 window.addEventListener('message',event=>{if(event.origin!==location.origin)return;if(event.data?.type==='NE_LIVE_THEME'){neApplyTheme(event.data.settings||{});return;}if(event.data?.type==='NE_ELEMENT_SELECTED'){neHandleElementSelected(event.data);return;}});
 if(new URLSearchParams(location.search).get('nepreview')==='1')window.addEventListener('load',()=>{
   try{window.parent.postMessage({type:'NE_LIVE_THEME_REQUEST'},location.origin);}catch(e){}
-  document.addEventListener('click',e=>{const el=e.target.closest('body *');if(!el||el.closest('#ne-admin-root'))return;e.preventDefault();e.stopPropagation();document.querySelectorAll('.ne-editor-picked').forEach(x=>x.classList.remove('ne-editor-picked'));el.classList.add('ne-editor-picked');let selector='';if(el.id)selector='#'+CSS.escape(el.id);else{const parts=[];let n=el;while(n&&n!==document.body){let part=n.tagName.toLowerCase();if(n.classList.length)part+='.'+[...n.classList].slice(0,2).map(c=>CSS.escape(c)).join('.');else{const siblings=[...n.parentElement.children].filter(x=>x.tagName===n.tagName);if(siblings.length>1)part+=`:nth-of-type(${siblings.indexOf(n)+1})`;}parts.unshift(part);n=n.parentElement;}selector='body > '+parts.join(' > ');}const cs=getComputedStyle(el);window.parent.postMessage({type:'NE_ELEMENT_SELECTED',selector,label:(el.innerText||el.getAttribute('aria-label')||el.tagName).trim().slice(0,70),style:{color:cs.color,backgroundColor:cs.backgroundColor,fontSize:cs.fontSize,fontWeight:cs.fontWeight,textAlign:cs.textAlign,padding:cs.padding,borderRadius:cs.borderRadius}},location.origin);},true);
+  window.neEditorMode=true;document.addEventListener('click',e=>{if(!window.neEditorMode)return;const el=e.target.closest('body *');if(!el||el.closest('#ne-admin-root'))return;e.preventDefault();e.stopPropagation();document.querySelectorAll('.ne-editor-picked').forEach(x=>x.classList.remove('ne-editor-picked'));el.classList.add('ne-editor-picked');let selector='';if(el.id)selector='#'+CSS.escape(el.id);else{const parts=[];let n=el;while(n&&n!==document.body){let part=n.tagName.toLowerCase();if(n.classList.length)part+='.'+[...n.classList].slice(0,2).map(c=>CSS.escape(c)).join('.');else{const siblings=[...n.parentElement.children].filter(x=>x.tagName===n.tagName);if(siblings.length>1)part+=`:nth-of-type(${siblings.indexOf(n)+1})`;}parts.unshift(part);n=n.parentElement;}selector='body > '+parts.join(' > ');}const cs=getComputedStyle(el);window.parent.postMessage({type:'NE_ELEMENT_SELECTED',selector,label:(el.innerText||el.getAttribute('aria-label')||el.tagName).trim().slice(0,70),style:{color:cs.color,backgroundColor:cs.backgroundColor,fontSize:cs.fontSize,fontWeight:cs.fontWeight,textAlign:cs.textAlign,padding:cs.padding,borderRadius:cs.borderRadius}},location.origin);},true);
 });
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='NE_ELEMENT_STYLE')return;const el=document.querySelector(e.data.selector);if(!el)return;let st=document.getElementById('ne-element-live-selection');if(!st){st=document.createElement('style');st.id='ne-element-live-selection';document.head.appendChild(st);}const o=e.data.style||{};const r=[];if(o.color)r.push(`color:${o.color}!important`);if(o.backgroundColor)r.push(`background-color:${o.backgroundColor}!important`);if(o.fontSize)r.push(`font-size:${o.fontSize}px!important`);if(o.fontFamily&&o.fontFamily!=='inherit')r.push(`font-family:${o.fontFamily}!important`);if(o.fontWeight&&o.fontWeight!=='inherit')r.push(`font-weight:${o.fontWeight}!important`);if(o.textAlign&&o.textAlign!=='inherit')r.push(`text-align:${o.textAlign}!important`);if(o.padding!==undefined)r.push(`padding:${o.padding}px!important`);if(o.borderRadius!==undefined)r.push(`border-radius:${o.borderRadius}px!important`);st.textContent=e.data.selector+'{'+r.join(';')+'}';});
+window.addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data?.type==='NE_EDITOR_MODE'){window.neEditorMode=e.data.mode!=='view';return;}if(e.data?.type!=='NE_ELEMENT_STYLE')return;const el=document.querySelector(e.data.selector);if(!el)return;let st=document.getElementById('ne-element-live-selection');if(!st){st=document.createElement('style');st.id='ne-element-live-selection';document.head.appendChild(st);}const o=e.data.style||{};const r=[];if(o.color)r.push(`color:${o.color}!important`);if(o.backgroundColor)r.push(`background-color:${o.backgroundColor}!important`);if(o.fontSize)r.push(`font-size:${o.fontSize}px!important`);if(o.fontFamily&&o.fontFamily!=='inherit')r.push(`font-family:${o.fontFamily}!important`);if(o.fontWeight&&o.fontWeight!=='inherit')r.push(`font-weight:${o.fontWeight}!important`);if(o.textAlign&&o.textAlign!=='inherit')r.push(`text-align:${o.textAlign}!important`);if(o.padding!==undefined)r.push(`padding:${o.padding}px!important`);if(o.borderRadius!==undefined)r.push(`border-radius:${o.borderRadius}px!important`);st.textContent=e.data.selector+'{'+r.join(';')+'}';});
 
 async function neLoadTheme(showStatus=false){
   const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","theme").maybeSingle();
