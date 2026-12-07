@@ -1,4 +1,6 @@
 
+index_nueva_era_admin_actualizado.html
+100%
 
 <!DOCTYPE html>
 <html lang="es">
@@ -756,96 +758,40 @@ body.ne-admin-mode #ne-admin-app{display:block}
 #favoritos .cart-empty,#carrito .cart-empty{color:#c7c7c7}
 #ne-cart-toast{font-family:Arial,Helvetica,sans-serif}
 
-/* EDITOR VISUAL TIPO CANVA */
-.ne-visual-editor{padding:18px!important}
-.ne-visual-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.ne-visual-toolbar{display:flex;gap:7px;flex-wrap:wrap}
-.ne-visual-toolbar .ne-admin-btn{font-size:11px;padding:10px 12px}
-.ne-visual-layout{display:grid;grid-template-columns:170px minmax(0,1fr) 245px;gap:12px;min-height:650px}
-.ne-visual-tools,.ne-visual-properties{background:#f6f6f5;border:1px solid #ddd;border-radius:9px;padding:13px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ne-visual-tools>strong,.ne-visual-properties>strong{font-size:11px;letter-spacing:1px}
-.ne-visual-tools>button,.ne-visual-stage-top button{border:1px solid #ccc;background:#fff;color:#111;padding:10px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
-.ne-visual-stage{min-width:0;background:#d9d9d9;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
-.ne-visual-stage-top{height:42px;flex:0 0 42px;background:#222;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px;letter-spacing:1px}
-.ne-visual-stage-top>div{display:flex;gap:5px}
-.ne-visual-stage-top button{padding:6px 9px}
-#ne-visual-frame{border:0;background:#fff;width:100%;height:608px;display:block;transition:width .2s}
-.ne-visual-stage.mobile-preview #ne-visual-frame{width:390px;max-width:100%;align-self:center;box-shadow:0 0 18px #777}
-.ne-visual-field{display:flex;flex-direction:column;gap:5px}
-.ne-visual-field label{font-size:10px;font-weight:800;letter-spacing:.5px}
-.ne-visual-field input:not([type=color]):not([type=range]),.ne-visual-field textarea,.ne-visual-field select{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#111;font:inherit;font-size:12px}
-.ne-visual-field input[type=color]{width:100%;height:34px;border:1px solid #ccc;background:#fff;border-radius:6px}
-.ne-visual-actions{display:grid;gap:7px;margin-top:5px}
-#ne-visual-sections-list{border-top:1px solid #ddd;margin-top:5px;padding-top:10px;display:grid;gap:6px}
-.ne-visual-section-row{font-size:11px;background:#fff;border:1px solid #ddd;border-radius:5px;padding:7px;display:flex;justify-content:space-between;gap:4px}
-.ne-visual-selected{outline:3px solid #e43b3b!important;outline-offset:2px;cursor:pointer!important}
-.ne-visual-frame-highlight{outline:2px dashed #e43b3b!important;outline-offset:2px}
-@media(max-width:900px){.ne-visual-layout{grid-template-columns:1fr}.ne-visual-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ne-visual-tools>strong,.ne-visual-tools>p,#ne-visual-sections-list{grid-column:1/-1}.ne-visual-properties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ne-visual-properties>strong,.ne-visual-properties>p,.ne-visual-actions,.ne-visual-status{grid-column:1/-1}.ne-visual-stage{min-height:450px}#ne-visual-frame{height:520px}}
-@media(max-width:560px){.ne-visual-editor{padding:12px!important}.ne-visual-toolbar .ne-admin-btn{flex:1}.ne-visual-tools{grid-template-columns:1fr 1fr}.ne-visual-properties{grid-template-columns:1fr 1fr}.ne-visual-field:first-of-type{grid-column:1/-1}}
+/* NUEVO ADMINISTRADOR VISUAL EN VIVO */
+body.ne-admin-mode #ne-admin-app{padding:18px;background:#e9eaed!important}
+body.ne-admin-mode .ne-admin-wrap{max-width:none;margin:0;width:100%}
+body.ne-admin-mode .ne-admin-top{margin:0 0 14px;padding:8px 12px}
+.ne-builder-shell{display:grid;grid-template-columns:82px minmax(420px,1fr) 370px;gap:14px;min-height:calc(100vh - 105px);align-items:stretch}
+.ne-builder-tools,.ne-builder-stage,.ne-builder-properties{background:#fff;border:1px solid #d9dbe0;border-radius:12px;min-width:0}
+.ne-builder-tools{padding:14px 8px;display:flex;flex-direction:column;gap:9px}
+.ne-builder-tool-title,.ne-properties-head{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#777}
+.ne-builder-tool{border:0;background:#fff;border-radius:9px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#333;cursor:pointer;font-size:11px}
+.ne-builder-tool b{font-size:22px}.ne-builder-tool.active,.ne-builder-tool:hover{background:#edf1f7;color:#263e5b}
+.ne-builder-tip{font-size:10px;line-height:1.5;color:#777;margin-top:auto}
+.ne-builder-stage{display:flex;flex-direction:column;overflow:hidden;background:#f0f1f4}
+.ne-builder-stagebar{background:#fff;border-bottom:1px solid #ddd;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ne-view-btn{border:1px solid #d0d2d7;background:#fff;border-radius:7px;padding:8px 14px;font-weight:700;cursor:pointer}.ne-view-btn.active{background:#20252d;color:white;border-color:#20252d}
+.ne-preview-workspace{flex:1;min-height:620px;overflow:auto;padding:20px;display:flex;justify-content:center;align-items:flex-start}
+#ne-store-preview{display:block;width:100%;height:calc(100vh - 235px);min-height:620px;border:1px solid #cfd1d6;border-radius:5px;background:white;box-shadow:0 5px 22px #00000014;transition:width .2s;}
+.ne-preview-workspace.mobile-preview #ne-store-preview{width:390px;max-width:100%;height:780px;min-height:780px}
+.ne-preview-foot{background:#fff;border-top:1px solid #ddd;padding:9px 14px;display:flex;justify-content:space-between;color:#777;font-size:11px;gap:10px}
+.ne-builder-properties{padding:0;overflow:auto;max-height:calc(100vh - 105px)}
+.ne-properties-head{position:sticky;top:0;background:#fff;padding:16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;z-index:2}
+.ne-live-dot{color:#18845a}.ne-property-group{padding:16px;border-bottom:1px solid #eee;display:grid;gap:9px}
+.ne-property-group h3{font-size:13px;margin:0 0 3px}.ne-property-group>label{font-size:11px;font-weight:700;color:#555}
+.ne-property-group input:not([type=color]):not([type=checkbox]),.ne-property-group textarea,.ne-property-group select{width:100%;border:1px solid #d5d7dc;border-radius:7px;padding:10px;background:#fff;color:#222;font:13px Arial,sans-serif}
+.ne-property-group textarea{resize:vertical;min-height:74px;white-space:pre-wrap}
+.ne-color-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.ne-color-row label{font-size:11px;color:#555}.ne-color-row input[type=color]{width:48px;height:30px;border:0;background:transparent;padding:0;cursor:pointer}
+.ne-font-samples{display:grid;gap:6px;margin-top:3px}.ne-font-samples>div{padding:8px;border:1px solid #e5e5e5;border-radius:6px;font-size:17px}.ne-font-samples small{display:block;font:10px Arial;color:#777;margin-top:3px}
+.ne-check-label{display:flex;align-items:center;gap:8px;font-weight:500!important}
+.ne-builder-publish{padding:16px}.ne-builder-publish .ne-admin-btn{width:100%;margin-bottom:8px}
+#ne-admin-content>.ne-admin-panel{max-width:1100px;margin:18px auto}
+@media(max-width:1050px){.ne-builder-shell{grid-template-columns:64px minmax(300px,1fr) 320px}.ne-builder-tools{padding:10px 4px}}
+@media(max-width:760px){.ne-builder-shell{grid-template-columns:1fr}.ne-builder-tools{flex-direction:row;justify-content:space-around}.ne-builder-tip{display:none}.ne-builder-properties{max-height:none}.ne-preview-workspace{min-height:450px}#ne-store-preview{height:600px;min-height:600px}.ne-preview-foot{flex-direction:column}}
 
-/* TARJETAS COMPACTAS Y FICHA COMPLETA DEL PRODUCTO */
-.product-compact{cursor:pointer;min-width:0;position:relative;background:#fff;border:1px solid #e6e6e3;padding-bottom:12px;transition:transform .18s,box-shadow .18s}
-.product-compact:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.09)}
-.product-compact .product-photo{height:clamp(170px,27vw,320px)!important;min-height:0!important;padding:0!important;display:block!important;background:#eee;overflow:hidden}
-.product-compact .product-photo>img{width:100%;height:100%;object-fit:cover;display:block}
-.product-no-image{height:100%;display:grid;place-items:center;background:#151515;color:#fff;font-weight:900;letter-spacing:2px;font-size:12px}
-.product-compact .product-info{padding:12px 13px 0!important}
-.product-compact .product-info .stock,.product-compact .product-info select,.product-compact .product-info input,.product-compact .product-actions{display:none!important}
-.product-compact .product-info h3{font-size:15px;line-height:1.25;margin:5px 0 6px}
-.product-compact .product-info .price{font-size:16px;font-weight:900;margin:6px 0 10px}
-.product-short-description{font-size:11px;color:#666;line-height:1.35;margin:4px 0}
-.product-view-button{width:100%;border:1px solid #111;background:#111;color:#fff;padding:10px 8px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
-.ne-product-detail-modal{display:none;position:fixed;inset:0;z-index:100000;align-items:center;justify-content:center;padding:18px}
-.ne-product-detail-modal.open{display:flex}
-.ne-product-detail-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78)}
-.ne-product-detail-panel{position:relative;z-index:1;width:min(940px,96vw);max-height:92vh;overflow:auto;background:#fff;color:#111;padding:28px;border-radius:10px}
-.ne-product-detail-close{position:sticky;float:right;top:0;margin:-15px -12px 0 0;border:0;background:#111;color:#fff;width:38px;height:38px;border-radius:50%;font-size:25px;cursor:pointer;z-index:2}
-.ne-product-detail-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:28px;clear:both}
-.ne-product-detail-main-image{width:100%;height:480px;object-fit:contain;background:#f0f0ee}
-.ne-product-detail-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.ne-product-detail-thumbs button{width:58px;height:65px;padding:2px;border:1px solid #ccc;background:#fff;cursor:pointer}
-.ne-product-detail-thumbs img{width:100%;height:100%;object-fit:cover}
-.ne-product-detail-info{padding:18px 0}
-.ne-product-detail-info .category{font-size:11px;letter-spacing:1px}
-.ne-product-detail-info h2{font-size:clamp(25px,4vw,38px);margin:10px 0}
-.ne-product-detail-price{font-size:25px;font-weight:900;margin:12px 0 20px}
-.ne-product-detail-description{font-size:14px;line-height:1.7;color:#555;white-space:pre-line;margin:15px 0 24px}
-.ne-product-detail-info label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;margin:12px 0 6px}
-.ne-product-detail-info select,.ne-product-detail-info input{width:100%;padding:12px;border:1px solid #ccc;background:#fff;color:#111}
-.ne-product-detail-info .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
-.ne-product-detail-info .add-cart,.ne-product-detail-info .buy{padding:14px 8px}
-@media(max-width:650px){
- .product-compact .product-photo{height:clamp(135px,42vw,205px)!important}
- .product-compact .product-info{padding:10px 9px 0!important}
- .product-compact .product-info h3{font-size:13px}
- .product-compact .product-info .price{font-size:15px}
- .product-view-button{padding:9px 5px;font-size:9px}
- .ne-product-detail-modal{padding:0}
- .ne-product-detail-panel{width:100%;height:100%;max-height:100vh;border-radius:0;padding:17px}
- .ne-product-detail-grid{grid-template-columns:1fr;gap:8px}
- .ne-product-detail-main-image{height:clamp(260px,78vw,430px)}
- .ne-product-detail-info{padding:5px 0 20px}
- .ne-product-detail-info .product-actions{grid-template-columns:1fr}
-}
-
-.ne-product-images-current{display:grid;gap:6px;margin-top:9px}
-.ne-product-image-row{display:flex;align-items:center;gap:7px;padding:6px;border:1px solid #ddd;border-radius:6px;background:#fff}
-.ne-product-image-row img{width:42px;height:48px;object-fit:cover}
-.ne-product-image-row span{font-size:11px;flex:1}
-.ne-product-image-row button{border:0;background:#eee;padding:7px 9px;border-radius:4px;cursor:pointer}
-#carrito,#favoritos{background:#e5e5e5!important;color:#171717!important}
-#carrito .section-top h2,#favoritos .section-top h2{color:#171717!important}
-#carrito .page-subtitle,#favoritos .page-subtitle{color:#444!important}
-#carrito .cart-empty,#favoritos .cart-empty{background:#f4f4f4!important;color:#171717!important;border-color:#ccc!important}
-#carrito .cart-item{background:#f2f2f2!important;color:#171717!important;border-color:#c8c8c8!important}
-#carrito .cart-item strong,#carrito .cart-item span,#carrito .cart-total{color:#171717!important}
-#carrito .checkout{background:#111!important;color:#fff!important}
-
-.ne-custom-section{padding:clamp(35px,6vw,75px) 7%;margin:0}
-.ne-custom-section .section-top{margin-bottom:20px}
-.ne-custom-section-image{display:block;width:min(100%,980px);max-height:520px;object-fit:cover;margin:20px auto}
-.ne-custom-copy{max-width:900px;margin:18px auto 25px;line-height:1.7;white-space:pre-line}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -972,14 +918,6 @@ body.ne-admin-mode #ne-admin-app{display:block}
   <p>© 2026 NUEVA ERA 00 · TODOS LOS DERECHOS RESERVADOS</p>
 </footer>
 
-<div class="ne-product-detail-modal" id="ne-product-detail" aria-hidden="true">
-  <div class="ne-product-detail-backdrop" onclick="closeProductDetail()"></div>
-  <div class="ne-product-detail-panel" role="dialog" aria-modal="true" aria-label="Detalle del producto">
-    <button class="ne-product-detail-close" type="button" onclick="closeProductDetail()" aria-label="Cerrar">×</button>
-    <div id="ne-product-detail-content"></div>
-  </div>
-</div>
-
 <div class="image-lightbox" id="image-lightbox" onclick="if(event.target===this)closeImageModal()" aria-modal="true" role="dialog" aria-label="Galería ampliada del producto">
   <button class="image-lightbox-close" type="button" onclick="closeImageModal()" aria-label="Cerrar">×</button>
   <button class="image-lightbox-arrow prev" type="button" onclick="changeLightboxImage(-1)" aria-label="Foto anterior">‹</button>
@@ -1008,6 +946,63 @@ body.ne-admin-mode #ne-admin-app{display:block}
       <p class="ne-admin-status" id="ne-admin-login-status"></p>
     </section>
     <div id="ne-admin-content" style="display:none">
+      <section class="ne-builder-shell">
+        <aside class="ne-builder-tools">
+          <div class="ne-builder-tool-title">DISEÑO</div>
+          <button type="button" class="ne-builder-tool active" onclick="neBuilderSelect('text',this)"><b> T </b><span>Texto</span></button>
+          <button type="button" class="ne-builder-tool" onclick="neBuilderSelect('colors',this)"><b>◐</b><span>Colores</span></button>
+          <button type="button" class="ne-builder-tool" onclick="neBuilderSelect('type',this)"><b>Aa</b><span>Tipografías</span></button>
+          <button type="button" class="ne-builder-tool" onclick="neBuilderSelect('sections',this)"><b>▤</b><span>Secciones</span></button>
+          <p class="ne-builder-tip">Los cambios se ven en la vista previa mientras editás. Publicalos cuando estés conforme.</p>
+        </aside>
+        <div class="ne-builder-stage">
+          <div class="ne-builder-stagebar"><strong>Vista previa de la tienda</strong><div><button type="button" class="ne-view-btn active" id="ne-view-pc" onclick="neSetPreviewMode('pc')">PC</button><button type="button" class="ne-view-btn" id="ne-view-mobile" onclick="neSetPreviewMode('mobile')">Celular</button></div></div>
+          <div class="ne-preview-workspace" id="ne-preview-workspace"><iframe id="ne-store-preview" title="Vista previa en vivo de NUEVA ERA 00" loading="eager"></iframe></div>
+          <div class="ne-preview-foot"><span id="ne-preview-size">Escritorio · vista horizontal</span><span>Vista previa privada · todavía sin publicar</span></div>
+        </div>
+        <aside class="ne-builder-properties">
+          <div class="ne-properties-head"><span>PROPIEDADES</span><span class="ne-live-dot">● EN VIVO</span></div>
+          <div class="ne-property-group">
+            <h3>Texto principal</h3>
+            <label for="ne-hero-title">Editá el texto (se actualiza al escribir)</label>
+            <textarea id="ne-hero-title" rows="3">UNA NUEVA
+FORMA DE VESTIR.</textarea>
+            <label for="ne-hero-eyebrow">Texto pequeño</label><input id="ne-hero-eyebrow" value="URBAN STREETWEAR ARGENTINA">
+            <label for="ne-hero-subtitle">Subtítulo</label><input id="ne-hero-subtitle" value="COLECCIÓN 001 / TU ERA, TUS REGLAS">
+            <label for="ne-hero-button">Botón</label><input id="ne-hero-button" value="EXPLORAR COLECCIÓN ↗">
+          </div>
+          <div class="ne-property-group">
+            <h3>Colores del título</h3>
+            <div class="ne-color-row"><label>UNA NUEVA</label><input id="ne-hero-new-color" type="color" value="#ffffff"></div>
+            <div class="ne-color-row"><label>FORMA DE VESTIR</label><input id="ne-hero-form-color" type="color" value="#718ba8"></div>
+          </div>
+          <div class="ne-property-group">
+            <h3>Tipografía</h3>
+            <label for="ne-font-family">Elegí viendo cómo queda cada letra</label>
+            <select id="ne-font-family" class="ne-font-preview-select"><option value="Arial,Helvetica,sans-serif" style="font-family:Arial">Arial — Moderna</option><option value="Georgia,serif" style="font-family:Georgia">Georgia — Clásica</option><option value="Verdana,sans-serif" style="font-family:Verdana">Verdana — Simple</option><option value="'Trebuchet MS',sans-serif" style="font-family:'Trebuchet MS'">Trebuchet — Urbana</option><option value="'Montserrat',sans-serif" style="font-family:Montserrat">Montserrat — Geométrica</option><option value="'Oswald',sans-serif" style="font-family:Oswald">Oswald — Streetwear</option><option value="'Playfair Display',serif" style="font-family:'Playfair Display'">Playfair Display — Editorial</option><option value="'Roboto',sans-serif" style="font-family:Roboto">Roboto — Limpia</option></select>
+            <div class="ne-font-samples"><div style="font-family:Arial">Aa NUEVA ERA 00 <small>Arial</small></div><div style="font-family:Georgia">Aa NUEVA ERA 00 <small>Georgia</small></div><div style="font-family:Montserrat">Aa NUEVA ERA 00 <small>Montserrat</small></div><div style="font-family:Oswald">Aa NUEVA ERA 00 <small>Oswald</small></div><div style="font-family:'Playfair Display'">Aa NUEVA ERA 00 <small>Playfair Display</small></div></div>
+          </div>
+          <div class="ne-property-group">
+            <h3>Fondo y apariencia</h3>
+            <div class="ne-color-row"><label>Fondo de portada</label><input id="ne-color-hero" type="color" value="#111111"></div>
+            <div class="ne-color-row"><label>Fondo general</label><input id="ne-color-page" type="color" value="#f7f7f5"></div>
+            <div class="ne-color-row"><label>Texto general</label><input id="ne-color-text" type="color" value="#111111"></div>
+            <div class="ne-color-row"><label>Encabezado</label><input id="ne-color-header" type="color" value="#090909"></div>
+            <div class="ne-color-row"><label>Pie de página</label><input id="ne-color-footer" type="color" value="#090909"></div>
+            <div class="ne-color-row"><label>Botones</label><input id="ne-color-button" type="color" value="#090909"></div>
+            <div class="ne-color-row"><label>Menú</label><input id="ne-color-nav" type="color" value="#ffffff"></div>
+            <div class="ne-color-row"><label>Carrito y favoritos</label><input id="ne-color-cart" type="color" value="#111111"></div>
+          </div>
+          <div class="ne-property-group">
+            <h3>Tamaño y secciones</h3>
+            <label for="ne-title-size">Tamaño de títulos</label><select id="ne-title-size"><option value="compact">Compacto</option><option value="normal" selected>Normal</option><option value="large">Grande</option></select>
+            <label for="ne-body-size">Tamaño de texto</label><select id="ne-body-size"><option value="small">Chico</option><option value="normal" selected>Normal</option><option value="large">Grande</option></select>
+            <label class="ne-check-label"><input id="ne-show-story" type="checkbox" checked> Mostrar Nuestra marca</label>
+            <label class="ne-check-label"><input id="ne-show-services" type="checkbox" checked> Mostrar servicios</label>
+          </div>
+          <div class="ne-builder-publish"><button class="ne-admin-btn" type="button" onclick="neSaveTheme()">PUBLICAR CAMBIOS</button><button class="ne-admin-btn light" type="button" onclick="neResetTheme()">RESTABLECER</button><p class="ne-admin-status" id="ne-admin-theme-status"></p></div>
+        </aside>
+      </section>
       <section class="ne-admin-panel">
         <h2>Productos</h2>
         <p class="ne-admin-muted">Podés cambiar precios, stock, talles, colores e imágenes. Para sacar un producto de la tienda, desactivalo.</p>
@@ -1025,10 +1020,7 @@ body.ne-admin-mode #ne-admin-app{display:block}
             <div class="ne-admin-field"><label for="ne-product-stock">STOCK</label><input id="ne-product-stock" type="number" min="0" step="1" required></div>
             <div class="ne-admin-field"><label for="ne-product-sizes">TALLES (separados por coma)</label><input id="ne-product-sizes" placeholder="S, M, L, XL"></div>
             <div class="ne-admin-field"><label for="ne-product-colors">COLORES (separados por coma)</label><input id="ne-product-colors" placeholder="Negro, Blanco"></div>
-            <div class="ne-admin-field"><label for="ne-product-section">SECCIÓN DE LA TIENDA</label><select id="ne-product-section"><option value="">Catálogo general</option></select></div>
-            <div class="ne-admin-field full"><label for="ne-product-short-description">DESCRIPCIÓN BREVE</label><input id="ne-product-short-description" maxlength="160" placeholder="Una frase corta para la tarjeta"></div>
-            <div class="ne-admin-field full"><label for="ne-product-description">DESCRIPCIÓN COMPLETA</label><textarea id="ne-product-description" rows="4" placeholder="Detalles de la prenda, calce, tela y cuidados"></textarea></div>
-            <div class="ne-admin-field full"><label for="ne-product-image">FOTOS DEL PRODUCTO</label><input id="ne-product-image" type="file" accept="image/*" multiple><small class="ne-admin-muted">Podés seleccionar varias fotos. Se guardarán en el almacenamiento de la tienda.</small><div id="ne-product-images-current" class="ne-product-images-current"></div></div>
+            <div class="ne-admin-field full"><label for="ne-product-image">FOTOS DEL PRODUCTO</label><input id="ne-product-image" type="file" accept="image/*" multiple><small class="ne-admin-muted">Podés seleccionar varias fotos. Se guardarán en el almacenamiento de la tienda.</small></div>
           </div>
           <div class="ne-admin-actions">
             <button class="ne-admin-btn" id="ne-product-save" type="submit">GUARDAR PRODUCTO</button>
@@ -1037,58 +1029,7 @@ body.ne-admin-mode #ne-admin-app{display:block}
           <p class="ne-admin-status" id="ne-admin-product-status"></p>
         </form>
       </section>
-      <section class="ne-admin-panel ne-visual-editor">
-        <div class="ne-visual-head">
-          <div>
-            <h2>Editor visual de NUEVA ERA 00</h2>
-            <p class="ne-admin-muted">Hacé clic sobre un elemento de la vista previa para seleccionarlo y editarlo.</p>
-          </div>
-          <div class="ne-visual-toolbar">
-            <button class="ne-admin-btn light" type="button" onclick="neVisualUndo()">↶ Deshacer</button>
-            <button class="ne-admin-btn light" type="button" onclick="neVisualRedo()">↷ Rehacer</button>
-            <button class="ne-admin-btn light" type="button" id="ne-visual-mode" onclick="neVisualToggleMode()">Vista previa</button>
-            <button class="ne-admin-btn light" type="button" onclick="neVisualSaveDraft()">Guardar borrador</button>
-            <button class="ne-admin-btn" type="button" onclick="neVisualPublish()">Publicar cambios</button>
-          </div>
-        </div>
-        <div class="ne-visual-layout">
-          <aside class="ne-visual-tools">
-            <strong>ELEMENTOS</strong>
-            <button type="button" onclick="neVisualAddSection()">＋ Nueva sección</button>
-            <button type="button" onclick="neVisualAddText()">＋ Agregar texto</button>
-            <button type="button" onclick="neVisualAddImage()">＋ Agregar imagen</button>
-            <input id="ne-visual-new-image-file" type="file" accept="image/*" style="display:none">
-            <button type="button" onclick="neVisualSelectBackground()">Fondo de página</button>
-            <button type="button" onclick="neVisualClearSelection()">Deseleccionar</button>
-            <p class="ne-admin-muted">Para cambiar un texto, imagen o bloque existente, seleccionalo directamente en la vista previa.</p>
-            <div id="ne-visual-sections-list"></div>
-          </aside>
-          <div class="ne-visual-stage">
-            <div class="ne-visual-stage-top"><span>VISTA DE LA TIENDA</span><div><button type="button" onclick="neVisualSetViewport('desktop')">PC</button><button type="button" onclick="neVisualSetViewport('mobile')">CELULAR</button></div></div>
-            <iframe id="ne-visual-frame" title="Vista previa editable de NUEVA ERA 00" src="" loading="eager"></iframe>
-          </div>
-          <aside class="ne-visual-properties">
-            <strong id="ne-visual-selected-title">PROPIEDADES</strong>
-            <p class="ne-admin-muted" id="ne-visual-selected-help">Seleccioná algo en la vista previa para ver sus opciones.</p>
-            <div class="ne-visual-field"><label for="ne-visual-text">TEXTO</label><textarea id="ne-visual-text" rows="3" placeholder="Texto del elemento"></textarea></div>
-            <div class="ne-visual-field"><label for="ne-visual-text-color">COLOR DEL TEXTO</label><input id="ne-visual-text-color" type="color" value="#111111"></div>
-            <div class="ne-visual-field"><label for="ne-visual-bg-color">FONDO</label><input id="ne-visual-bg-color" type="color" value="#ffffff"></div>
-            <div class="ne-visual-field"><label for="ne-visual-size">TAMAÑO DEL TEXTO</label><input id="ne-visual-size" type="number" min="8" max="160" value="16"></div>
-            <div class="ne-visual-field"><label for="ne-visual-width">ANCHO</label><input id="ne-visual-width" type="text" placeholder="Ej: 80% o 320px"></div>
-            <div class="ne-visual-field"><label for="ne-visual-height">ALTO</label><input id="ne-visual-height" type="text" placeholder="Ej: auto o 300px"></div>
-            <div class="ne-visual-field"><label for="ne-visual-font">TIPOGRAFÍA</label><select id="ne-visual-font"><option value="">Original</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></div>
-            <div class="ne-visual-field"><label for="ne-visual-weight">GROSOR</label><select id="ne-visual-weight"><option value="">Original</option><option value="400">Normal</option><option value="600">Seminegrita</option><option value="800">Negrita</option><option value="900">Extra negrita</option></select></div>
-            <div class="ne-visual-field"><label for="ne-visual-image">URL DE IMAGEN</label><input id="ne-visual-image" type="url" placeholder="https://..."><input id="ne-visual-image-file" type="file" accept="image/*"><button class="ne-admin-btn light" type="button" onclick="neVisualUploadImage()">Subir imagen</button></div>
-            <div class="ne-visual-field"><label for="ne-visual-opacity">TRANSPARENCIA DEL FONDO</label><input id="ne-visual-opacity" type="range" min="0" max="100" value="100"></div>
-            <div class="ne-visual-actions">
-              <button class="ne-admin-btn" type="button" onclick="neVisualApplyProperties()">Aplicar cambios</button>
-              <button class="ne-admin-btn light" type="button" onclick="neVisualResetElement()">Restaurar elemento</button>
-              <button class="ne-admin-btn danger" type="button" onclick="neVisualDeleteElement()">Eliminar elemento</button>
-            </div>
-            <p class="ne-admin-status" id="ne-visual-status"></p>
-          </aside>
-        </div>
-      </section>
+
     </div>
   </div>
 </div>
@@ -1156,7 +1097,7 @@ function closeImageModal(){
   document.body.style.overflow="";
 }
 document.addEventListener("keydown",function(event){
-  if(event.key==="Escape"){closeImageModal();closeProductDetail();}
+  if(event.key==="Escape")closeImageModal();
   if(document.getElementById("image-lightbox")?.classList.contains("open")){
     if(event.key==="ArrowRight")changeLightboxImage(1);
     if(event.key==="ArrowLeft")changeLightboxImage(-1);
@@ -1251,18 +1192,60 @@ function saveData(){
 }
 
 function productCard(product){
-  const first=product.images?.[0]||product.image||"";
-  const isFavorite=favorites.includes(product.id);
+  const photo = product.images?.length
+    ? `<div class="gallery-main-wrap" onclick="openImageModal(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal(this)}" aria-label="Ampliar foto de ${product.name}">
+         <img class="gallery-main" src="${product.images[0]}" alt="${product.name}">
+       </div>
+       ${product.images.length > 1 ? `<div class="gallery-thumbs">
+         ${product.images.map((src,index)=>`<button type="button" class="gallery-thumb ${index===0?"selected":""}" onclick="const g=this.closest('.product-photo');g.querySelector('.gallery-main').src=this.querySelector('img').src;g.querySelectorAll('.gallery-thumb').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" aria-label="Ver foto ${index+1}">
+           <img src="${src}" alt="${product.name} - foto ${index+1}">
+         </button>`).join("")}
+       </div>` : ""}`
+    : product.image
+      ? `<img src="${product.image}" alt="${product.name}">`
+      : "FOTO DEL PRODUCTO";
+
+  const sizes = product.sizes.map(size =>
+    `<option value="${size}">${size}</option>`
+  ).join("");
+
+  const colors = product.colors.map(color =>
+    `<option value="${color}">${color}</option>`
+  ).join("");
+
+  const isFavorite = favorites.includes(product.id);
+
   return `
-    <article class="product product-compact" id="${neEscape(product.id)}" onclick="openProductDetail('${neEscape(product.id)}')" tabindex="0" role="button" aria-label="Ver ${neEscape(product.name)}">
-      <button class="favorite ${isFavorite?"active":""}" onclick="event.stopPropagation();toggleFavorite('${neEscape(product.id)}')" aria-label="${isFavorite?"Quitar de favoritos":"Guardar en favoritos"}">${isFavorite?"★":"☆"}</button>
-      <div class="product-photo">${first?`<img src="${neEscape(first)}" alt="${neEscape(product.name)}">`:'<div class="product-no-image">NUEVA ERA 00</div>'}</div>
+    <article class="product" id="${product.id}">
+      <button class="favorite ${isFavorite?"active":""}"
+        onclick="toggleFavorite('${product.id}')"
+        aria-label="${isFavorite?"Quitar de favoritos":"Guardar en favoritos"}">
+        ${isFavorite?"★":"☆"}
+      </button>
+
+      <div class="product-photo">${photo}</div>
+
       <div class="product-info">
-        <p class="category">${neEscape(product.category||"")}</p>
-        <h3>${neEscape(product.name)}</h3>
-        ${product.short_description?`<p class="product-short-description">${neEscape(product.short_description)}</p>`:""}
+        <p class="category">${product.category}</p>
+        <h3>${product.name}</h3>
         <p class="price">${money(product.price)}</p>
-        <button class="product-view-button" type="button" onclick="event.stopPropagation();openProductDetail('${neEscape(product.id)}')">VER PRODUCTO ↗</button>
+        <p class="stock">DISPONIBLES: ${product.stock} UNIDADES</p>
+
+        <select id="size-${product.id}" aria-label="Elegir talle">${sizes}</select>
+        <select id="color-${product.id}" aria-label="Elegir color">${colors}</select>
+
+        <input id="qty-${product.id}" type="number" min="1" max="${product.stock}" value="1"
+          aria-label="Cantidad" ${product.stock===0?"disabled":""}>
+
+        <div class="product-actions">
+          <button class="add-cart" onclick="addToCart('${product.id}')">
+            AGREGAR AL CARRITO
+          </button>
+
+          <button class="buy" onclick="buyNow('${product.id}')">
+            COMPRAR AHORA
+          </button>
+        </div>
       </div>
     </article>
   `;
@@ -1280,32 +1263,6 @@ function renderProducts(category="Todos"){
   empty.style.display=filtered.length?"none":"block";
 }
 
-
-function openProductDetail(id){
-  const product=products.find(p=>p.id===id);if(!product)return;
-  const images=product.images?.length?product.images:(product.image?[product.image]:[]);
-  const sizes=product.sizes?.length?product.sizes:["Único talle"];
-  const colors=product.colors?.length?product.colors:["Único"];
-  const first=images[0]||"";
-  const content=document.getElementById("ne-product-detail-content");
-  content.innerHTML=`<div class="ne-product-detail-grid">
-    <div><img class="ne-product-detail-main-image" id="ne-detail-main-image" src="${neEscape(first)}" alt="${neEscape(product.name)}">
-      <div class="ne-product-detail-thumbs">${images.map((src,i)=>`<button type="button" onclick="document.getElementById('ne-detail-main-image').src='${neEscape(src)}'"><img src="${neEscape(src)}" alt="Foto ${i+1}"></button>`).join("")}</div>
-    </div>
-    <div class="ne-product-detail-info">
-      <p class="category">${neEscape(product.category||"NUEVA ERA 00")}</p><h2>${neEscape(product.name)}</h2>
-      <p class="ne-product-detail-price">${money(product.price)}</p>
-      <p class="stock">${product.stock>0?`DISPONIBLES: ${product.stock} UNIDADES`:"AGOTADO"}</p>
-      <p class="ne-product-detail-description">${neEscape(product.description||product.short_description||"Consultanos si necesitás más información sobre esta prenda.")}</p>
-      <label for="size-${neEscape(product.id)}">TALLE</label><select id="size-${neEscape(product.id)}">${sizes.map(x=>`<option value="${neEscape(x)}">${neEscape(x)}</option>`).join("")}</select>
-      <label for="color-${neEscape(product.id)}">COLOR</label><select id="color-${neEscape(product.id)}">${colors.map(x=>`<option value="${neEscape(x)}">${neEscape(x)}</option>`).join("")}</select>
-      <label for="qty-${neEscape(product.id)}">CANTIDAD</label><input id="qty-${neEscape(product.id)}" type="number" min="1" max="${product.stock}" value="1" ${product.stock===0?"disabled":""}>
-      <div class="product-actions"><button class="add-cart" onclick="addToCart('${neEscape(product.id)}')" ${product.stock===0?"disabled":""}>AGREGAR AL CARRITO</button><button class="buy" onclick="buyNow('${neEscape(product.id)}')" ${product.stock===0?"disabled":""}>COMPRAR AHORA</button></div>
-    </div>
-  </div>`;
-  const modal=document.getElementById("ne-product-detail");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
-}
-function closeProductDetail(){const modal=document.getElementById("ne-product-detail");if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}document.body.style.overflow=""}
 function filterProducts(category,button){
   document.querySelectorAll(".filters button")
     .forEach(btn=>btn.classList.remove("active"));
@@ -1571,9 +1528,6 @@ function neMergeProduct(row){
     colors:Array.isArray(row.colors)&&row.colors.length?row.colors:(original.colors||["Negro"]),
     image:row.image||original.image||"",
     images:pictures,
-    description:row.description||"",
-    short_description:row.short_description||"",
-    section_id:row.section_id||"",
     _dbId:row.id,
     sort_order:row.sort_order,
     _active:row.is_active!==false
@@ -1600,39 +1554,26 @@ function neShowAdmin(){
   document.getElementById("ne-admin-content").style.display="block";
   document.getElementById("ne-admin-logout").style.display="inline-block";
   neRenderAdminProducts();
-  neVisualSetDesign(neVisualDesign);
-  neVisualInit();
+  neInitLiveEditor();
+  neLoadTheme().then(()=>neSendPreviewTheme());
 }
 function neRenderAdminProducts(){
   const box=document.getElementById("ne-admin-products");
   if(!box)return;
-  const rows=[...neAdminProducts].sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
+  const rows=[...neAdminProducts].sort((a,b)=>a.name.localeCompare(b.name));
   box.innerHTML=rows.length?rows.map(p=>`
     <div class="ne-admin-product">
       <div><strong>${neEscape(p.name)} ${p._active?"":"· INACTIVO"}</strong><small>${neEscape(p.category)} · $${Number(p.price).toLocaleString("es-AR")} · Stock: ${p.stock}</small></div>
       <div class="ne-admin-product-actions">
         <button type="button" onclick="neAdminEditProduct('${neEscape(p.id)}')">Editar</button>
         <button type="button" onclick="neAdminToggleActive('${neEscape(p.id)}')">${p._active?"Quitar":"Activar"}</button>
-        <button type="button" onclick="neAdminMoveProduct('${neEscape(p.id)}',-1)">↑</button>
-        <button type="button" onclick="neAdminMoveProduct('${neEscape(p.id)}',1)">↓</button>
       </div>
     </div>`).join(""):'<p class="ne-admin-muted">Todavía no hay productos cargados.</p>';
 }
-let neProductImageOrder=[];
-function neAdminRenderImageOrder(){
-  const box=document.getElementById("ne-product-images-current");if(!box)return;
-  box.innerHTML=neProductImageOrder.map((url,index)=>`<div class="ne-product-image-row"><img src="${neEscape(url)}" alt="Foto ${index+1}"><span>Foto ${index+1}</span><button type="button" onclick="neProductMoveImage(${index},-1)">↑</button><button type="button" onclick="neProductMoveImage(${index},1)">↓</button><button type="button" onclick="neProductRemoveImage(${index})">×</button></div>`).join("");
-}
-function neProductMoveImage(index,delta){const next=index+delta;if(next<0||next>=neProductImageOrder.length)return;const [item]=neProductImageOrder.splice(index,1);neProductImageOrder.splice(next,0,item);neAdminRenderImageOrder()}
-function neProductRemoveImage(index){neProductImageOrder.splice(index,1);neAdminRenderImageOrder()}
 function neAdminNewProduct(){
   document.getElementById("ne-admin-product-form").reset();
   document.getElementById("ne-product-id").value="";
   document.getElementById("ne-product-slug").value="";
-  document.getElementById("ne-product-section").value="";
-  document.getElementById("ne-product-short-description").value="";
-  document.getElementById("ne-product-description").value="";
-  neProductImageOrder=[];neAdminRenderImageOrder();
   document.getElementById("ne-admin-form-title").textContent="Agregar producto";
   neAdminMessage("ne-admin-product-status","");
 }
@@ -1647,10 +1588,6 @@ function neAdminEditProduct(slug){
   document.getElementById("ne-product-stock").value=p.stock;
   document.getElementById("ne-product-sizes").value=(p.sizes||[]).join(", ");
   document.getElementById("ne-product-colors").value=(p.colors||[]).join(", ");
-  document.getElementById("ne-product-section").value=p.section_id||"";
-  document.getElementById("ne-product-short-description").value=p.short_description||"";
-  document.getElementById("ne-product-description").value=p.description||"";
-  neProductImageOrder=[...(p.images?.length?p.images:(p.image?[p.image]:[]))];neAdminRenderImageOrder();
   document.getElementById("ne-product-image").value="";
   document.getElementById("ne-admin-form-title").textContent="Editar producto";
   document.getElementById("ne-admin-editor").scrollIntoView({behavior:"smooth"});
@@ -1706,8 +1643,8 @@ document.getElementById("ne-admin-product-form").addEventListener("submit",async
     const existing=neOriginalProducts.find(p=>p.id===slug)||neAdminProducts.find(p=>p.id===slug)||{};
     const current=neAdminProducts.find(p=>p.id===slug)||existing;
     const files=[...document.getElementById("ne-product-image").files];
-    let images=[...neProductImageOrder];
-    if(files.length)images=images.concat(await neUploadImages(files,slug));
+    let images=current.images||[];
+    if(files.length)images=await neUploadImages(files,slug);
     const firstImage=images[0]||current.image||"";
     const payload={
       slug,name,
@@ -1718,9 +1655,6 @@ document.getElementById("ne-admin-product-form").addEventListener("submit",async
         ? document.getElementById("ne-product-sizes").value.split(",").map(x=>x.trim()).filter(Boolean) : ["S","M","L","XL"],
       colors:document.getElementById("ne-product-colors").value.split(",").map(x=>x.trim()).filter(Boolean).length
         ? document.getElementById("ne-product-colors").value.split(",").map(x=>x.trim()).filter(Boolean) : ["Negro"],
-      short_description:document.getElementById("ne-product-short-description").value.trim(),
-      description:document.getElementById("ne-product-description").value.trim(),
-      section_id:document.getElementById("ne-product-section").value||null,
       image:firstImage,
       images,
       is_active:true,
@@ -1742,19 +1676,6 @@ document.getElementById("ne-admin-product-form").addEventListener("submit",async
   }catch(error){neAdminMessage("ne-admin-product-status",error.message||"No se pudo guardar.",true);}
   finally{button.disabled=false;}
 });
-async function neAdminMoveProduct(slug,delta){
-  try{
-    await neCheckAdmin();
-    const rows=[...neAdminProducts].sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
-    const index=rows.findIndex(p=>p.id===slug),next=index+delta;if(index<0||next<0||next>=rows.length)return;
-    const a=rows[index],b=rows[next];
-    const {error}=await neSupabase.from("products").update({sort_order:b.sort_order??next+1,updated_at:new Date().toISOString()}).eq("slug",a.id);
-    if(error)throw error;
-    const {error:error2}=await neSupabase.from("products").update({sort_order:a.sort_order??index+1,updated_at:new Date().toISOString()}).eq("slug",b.id);
-    if(error2)throw error2;
-    await neLoadProducts();neRenderAdminProducts();
-  }catch(e){neAdminMessage("ne-admin-product-status",e.message||"No se pudo reordenar.",true)}
-}
 async function neAdminToggleActive(slug){
   const p=neAdminProducts.find(x=>x.id===slug);
   if(!p)return;
@@ -1773,7 +1694,7 @@ const NE_DEFAULT_THEME={
   header:"#090909",hero:"#111111",page:"#f7f7f5",text:"#111111",
   nav:"#ffffff",footer:"#090909",button:"#090909",cart:"#111111",
   font:"Arial,Helvetica,sans-serif",titleSize:"normal",bodySize:"normal",
-  heroTitle:"UNA NUEVA\nFORMA DE VESTIR.",
+  heroTitle:"UNA NUEVA\nFORMA DE VESTIR.",heroNewColor:"#ffffff",heroFormColor:"#718ba8",
   heroSubtitle:"COLECCIÓN 001 / TU ERA, TUS REGLAS",
   heroEyebrow:"URBAN STREETWEAR ARGENTINA",
   heroButton:"EXPLORAR COLECCIÓN ↗",showStory:true,showServices:true
@@ -1793,6 +1714,7 @@ function neThemeValues(){
     titleSize:value("ne-title-size")||"normal",
     bodySize:value("ne-body-size")||"normal",
     heroTitle:value("ne-hero-title")??NE_DEFAULT_THEME.heroTitle,
+    heroNewColor:value("ne-hero-new-color")||"#ffffff",heroFormColor:value("ne-hero-form-color")||"#718ba8",
     heroSubtitle:value("ne-hero-subtitle")??NE_DEFAULT_THEME.heroSubtitle,
     heroEyebrow:value("ne-hero-eyebrow")??NE_DEFAULT_THEME.heroEyebrow,
     heroButton:value("ne-hero-button")??NE_DEFAULT_THEME.heroButton,
@@ -1808,6 +1730,7 @@ function neSetThemeFields(settings){
     "ne-color-button":v.button,"ne-color-cart":v.cart,"ne-font-family":v.font,
     "ne-title-size":v.titleSize,"ne-body-size":v.bodySize,
     "ne-hero-title":String(v.heroTitle).replace(/\\n/g,"\n"),
+    "ne-hero-new-color":v.heroNewColor||"#ffffff","ne-hero-form-color":v.heroFormColor||"#718ba8",
     "ne-hero-subtitle":v.heroSubtitle,"ne-hero-eyebrow":v.heroEyebrow,
     "ne-hero-button":v.heroButton
   };
@@ -1830,23 +1753,37 @@ function neApplyTheme(settings){
     footer{background:${v.footer}!important}
     .buy,.checkout,.ne-admin-btn:not(.light){background:${v.button}!important;border-color:${v.button}!important}
     .cart-section{background:${v.cart}!important}
-    #favoritos,#carrito{background:#e5e5e5!important;color:#171717!important}
-    #favoritos .section-top h2,#carrito .section-top h2{color:#171717!important}
-    #favoritos .page-subtitle,#favoritos .cart-empty,#carrito .page-subtitle,#carrito .cart-empty{color:#444!important}
+    #favoritos{background:${v.cart}!important;color:#f3f3f1!important}
+    #favoritos .section-top h2,#carrito .section-top h2{color:#fff!important}
+    #favoritos .page-subtitle,#favoritos .cart-empty,#carrito .page-subtitle,#carrito .cart-empty{color:#ddd!important}
     #marca{display:${v.showStory===false?"none":"grid"}!important}
     .service-strip{display:${v.showServices===false?"none":"grid"}!important}
   `;
   const hero=document.querySelector(".hero");
   const h1=hero?.querySelector("h1"), subtitle=hero?.querySelector(".collection"), eyebrow=hero?.querySelector(".eyebrow"), button=hero?.querySelector("a");
-  if(h1)h1.textContent=String(v.heroTitle||"");
+  if(h1){
+    const lines=String(v.heroTitle||"").split("\n");
+    const first=neEscape(lines[0]||"");
+    const rest=neEscape(lines.slice(1).join(" "));
+    h1.innerHTML=`<span style="color:${v.heroNewColor||'#ffffff'}">${first}</span>${rest?`<br><span style="color:${v.heroFormColor||'#718ba8'}">${rest}</span>`:""}`;
+  }
   if(subtitle)subtitle.textContent=String(v.heroSubtitle||"");
   if(eyebrow)eyebrow.textContent=String(v.heroEyebrow||"");
   if(button)button.textContent=String(v.heroButton||"");
 }
+function neBuilderSelect(section,button){document.querySelectorAll('.ne-builder-tool').forEach(x=>x.classList.remove('active'));button?.classList.add('active');const target=section==='type'?'ne-font-family':section==='colors'?'ne-hero-form-color':section==='sections'?'ne-show-story':'ne-hero-title';document.getElementById(target)?.focus();}
+function neSetPreviewMode(mode){const area=document.getElementById('ne-preview-workspace');const pc=document.getElementById('ne-view-pc'),mobile=document.getElementById('ne-view-mobile');if(!area)return;area.classList.toggle('mobile-preview',mode==='mobile');pc?.classList.toggle('active',mode==='pc');mobile?.classList.toggle('active',mode==='mobile');const label=document.getElementById('ne-preview-size');if(label)label.textContent=mode==='pc'?'Escritorio · vista horizontal':'Celular · vista vertical';}
+function neSendPreviewTheme(){const frame=document.getElementById('ne-store-preview');if(!frame?.contentWindow)return;try{frame.contentWindow.postMessage({type:'NE_LIVE_THEME',settings:neThemeValues()},location.origin);}catch(e){}}
+function neInitLiveEditor(){const frame=document.getElementById('ne-store-preview');if(frame&&!frame.dataset.ready){const u=new URL(location.href);u.searchParams.delete('admin');u.searchParams.set('nepreview','1');frame.src=u.toString();frame.addEventListener('load',()=>{frame.dataset.ready='1';neSendPreviewTheme();});}['ne-hero-title','ne-hero-new-color','ne-hero-form-color','ne-hero-subtitle','ne-hero-eyebrow','ne-hero-button','ne-color-header','ne-color-hero','ne-color-page','ne-color-text','ne-color-nav','ne-color-footer','ne-color-button','ne-color-cart','ne-font-family','ne-title-size','ne-body-size','ne-show-story','ne-show-services'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.liveBound){el.addEventListener('input',neSendPreviewTheme);el.addEventListener('change',neSendPreviewTheme);el.dataset.liveBound='1';}});}
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='NE_LIVE_THEME_REQUEST')return;neSendPreviewTheme();});
+
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='NE_LIVE_THEME')return;neApplyTheme(event.data.settings||{});});
+if(new URLSearchParams(location.search).get('nepreview')==='1')window.addEventListener('load',()=>{try{window.parent.postMessage({type:'NE_LIVE_THEME_REQUEST'},location.origin);}catch(e){}});
+
 async function neLoadTheme(showStatus=false){
   const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","theme").maybeSingle();
   if(error){console.warn(error.message);if(showStatus)neAdminMessage("ne-admin-theme-status",error.message,true);return;}
-  const settings={...NE_DEFAULT_THEME,...neParseJsonValue(data?.value,{})};
+  const settings={...NE_DEFAULT_THEME,...(data?.value||{})};
   neSetThemeFields(settings);
   neApplyTheme(settings);
 }
@@ -1865,213 +1802,6 @@ function neResetTheme(){
   neApplyTheme(NE_DEFAULT_THEME);
   neAdminMessage("ne-admin-theme-status","Diseño restablecido en esta vista. Tocá GUARDAR Y PUBLICAR DISEÑO para confirmarlo.");
 }
-
-// ===== EDITOR VISUAL Y PUBLICACIÓN DEL DISEÑO =====
-let neVisualDesign={elements:[],sections:[]};
-let neVisualHistory=[],neVisualHistoryIndex=-1,neVisualSelected=null,neVisualMode="edit";
-let neVisualNextId=1,neVisualNewImageTitle="";
-function neParseJsonValue(value,fallback={}){if(typeof value==="string"){try{return JSON.parse(value)}catch(e){return fallback}}return value&&typeof value==="object"?value:fallback}
-function neVisualSnapshot(){return JSON.parse(JSON.stringify(neVisualDesign))}
-function neVisualPushHistory(){const snap=neVisualSnapshot();neVisualHistory=neVisualHistory.slice(0,neVisualHistoryIndex+1);neVisualHistory.push(snap);if(neVisualHistory.length>40)neVisualHistory.shift();neVisualHistoryIndex=neVisualHistory.length-1}
-function neVisualSetDesign(value){neVisualDesign={elements:Array.isArray(value?.elements)?value.elements:[],sections:Array.isArray(value?.sections)?value.sections:[]};neVisualHistory=[];neVisualHistoryIndex=-1;neVisualPushHistory();neVisualRenderSectionsList();neVisualApplyToFrame()}
-function neVisualApplyDesignToDocument(doc,design){
-  if(!doc)return;
-  neVisualRenderCustomSections(doc,design?.sections||[]);
-  (design?.elements||[]).forEach(item=>{
-    let el;try{el=doc.querySelector(item.selector)}catch(e){}
-    if(!el)return;
-    if(item.deleted){el.style.display="none";return}
-    if(item.text!==undefined)el.textContent=item.text;
-    if(item.styles)Object.entries(item.styles).forEach(([key,value])=>{if(value==="")el.style.removeProperty(key);else el.style.setProperty(key,value)});
-    if(item.image&&el.tagName==="IMG")el.src=item.image;
-    if(item.backgroundImage)el.style.backgroundImage=`url("${String(item.backgroundImage).replace(/["\\]/g,"")}")`;
-  });
-}
-function neVisualRenderCustomSections(doc,sections){
-  let holder=doc.getElementById("ne-custom-sections");
-  if(!holder){holder=doc.createElement("div");holder.id="ne-custom-sections";const footer=doc.querySelector("footer");if(footer)footer.before(holder);else doc.body.append(holder)}
-  holder.innerHTML=(sections||[]).filter(x=>x.visible!==false).map(sec=>`<section class="ne-custom-section" id="${neEscape(sec.id)}" style="background:${neEscape(sec.background||"#f7f7f5")};color:${neEscape(sec.color||"#111")}"><div class="section-top"><p class="eyebrow">${neEscape(sec.eyebrow||"NUEVA COLECCIÓN")}</p><h2>${neEscape(sec.title||"Nueva sección")}</h2>${sec.subtitle?`<p>${neEscape(sec.subtitle)}</p>`:""}</div>${sec.image?`<img class="ne-custom-section-image" src="${neEscape(sec.image)}" alt="${neEscape(sec.title||"Imagen de sección")}">`:""}${sec.body?`<div class="ne-custom-copy">${neEscape(sec.body)}</div>`:""}<div class="products" data-custom-section-products="${neEscape(sec.id)}"></div></section>`).join("");
-  if(typeof products!=="undefined") (sections||[]).forEach(sec=>{const grid=holder.querySelector(`[data-custom-section-products="${CSS.escape(sec.id)}"]`);if(grid&&sec.visible!==false){const selected=products.filter(p=>p.section_id===sec.id);grid.innerHTML=selected.map(productCard).join("")}});
-}
-async function neLoadVisualDesign(){
-  if(!neSupabase)return;
-  const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","visual_editor").maybeSingle();
-  if(error){console.warn("No se pudo cargar el diseño visual:",error.message);return}
-  const design=neParseJsonValue(data?.value,{elements:[],sections:[]});
-  neVisualDesign={elements:Array.isArray(design.elements)?design.elements:[],sections:Array.isArray(design.sections)?design.sections:[]};
-  neVisualApplyDesignToDocument(document,neVisualDesign);
-}
-function neVisualApplyToFrame(){
-  const frame=document.getElementById("ne-visual-frame");if(!frame?.contentDocument)return;
-  neVisualApplyDesignToDocument(frame.contentDocument,neVisualDesign);
-}
-function neVisualSelector(el){
-  if(!el||el.nodeType!==1)return "";
-  if(el.id)return "#"+CSS.escape(el.id);
-  const path=[];let node=el;
-  while(node&&node.nodeType===1&&node.tagName.toLowerCase()!=="html"){
-    let part=node.tagName.toLowerCase();
-    if(node.parentElement){const same=[...node.parentElement.children].filter(x=>x.tagName===node.tagName);if(same.length>1)part+=`:nth-of-type(${same.indexOf(node)+1})`}
-    path.unshift(part);node=node.parentElement;
-    if(node?.id){path.unshift("#"+CSS.escape(node.id));break}
-  }
-  return path.join(" > ");
-}
-function neVisualGetRecord(selector){let record=neVisualDesign.elements.find(x=>x.selector===selector);if(!record){record={selector,styles:{}};neVisualDesign.elements.push(record)}return record}
-function neVisualFrameReady(){
-  const frame=document.getElementById("ne-visual-frame");if(!frame)return;
-  try{
-    const doc=frame.contentDocument;if(!doc)return;
-    neVisualApplyToFrame();
-    let neDragImage=null;
-    doc.addEventListener("pointerdown",function(event){
-      if(neVisualMode!=="edit")return;
-      const img=event.target.closest("img");if(!img)return;
-      neVisualSelectElement(img);
-      const selector=neVisualSelector(img),record=neVisualDesign.elements.find(x=>x.selector===selector)||{};
-      neDragImage={img,selector,startX:event.clientX,startY:event.clientY,baseX:Number(record.moveX)||0,baseY:Number(record.moveY)||0,moved:false};
-      event.preventDefault();
-    },true);
-    doc.addEventListener("pointermove",function(event){
-      if(!neDragImage)return;
-      const dx=event.clientX-neDragImage.startX,dy=event.clientY-neDragImage.startY;
-      if(Math.abs(dx)+Math.abs(dy)>3)neDragImage.moved=true;
-      if(!neDragImage.moved)return;
-      const x=neDragImage.baseX+dx,y=neDragImage.baseY+dy;
-      neDragImage.img.style.transform=`translate(${x}px,${y}px)`;
-      const record=neVisualGetRecord(neDragImage.selector);record.moveX=x;record.moveY=y;
-    },true);
-    doc.addEventListener("pointerup",function(){
-      if(neDragImage?.moved){const record=neVisualGetRecord(neDragImage.selector);record.styles={...(record.styles||{}),transform:`translate(${record.moveX}px,${record.moveY}px)`};neVisualPushHistory();neAdminMessage("ne-visual-status","Imagen movida. Guardá borrador o publicá para confirmar.");}
-      neDragImage=null;
-    },true);
-    doc.addEventListener("click",function(event){
-      if(neVisualMode!=="edit")return;
-      const el=event.target.closest("header,nav,.hero,.catalog,.brand-story,.service-strip,footer,h1,h2,h3,p,em,strong,span,a,button,img,section,article");
-      if(!el||el.closest("#ne-custom-sections")?.matches(".ne-custom-section")){if(el?.closest("#ne-custom-sections")){event.preventDefault();event.stopPropagation();neVisualSelectElement(el);return}return}
-      event.preventDefault();event.stopPropagation();neVisualSelectElement(el);
-    },true);
-  }catch(e){neAdminMessage("ne-visual-status","No se pudo conectar la vista previa. Recargá el editor.",true)}
-}
-function neVisualSelectElement(el){
-  const frame=document.getElementById("ne-visual-frame"),doc=frame?.contentDocument;if(!el||!doc)return;
-  doc.querySelectorAll(".ne-visual-selected").forEach(x=>x.classList.remove("ne-visual-selected"));
-  el.classList.add("ne-visual-selected");neVisualSelected={selector:neVisualSelector(el),tag:el.tagName,canEditText:el.children.length===0};
-  const record=neVisualDesign.elements.find(x=>x.selector===neVisualSelected.selector)||{};
-  document.getElementById("ne-visual-selected-title").textContent=el.tagName+" SELECCIONADO";
-  document.getElementById("ne-visual-selected-help").textContent="Los cambios se aplican solamente a este elemento.";
-  document.getElementById("ne-visual-text").value=record.text!==undefined?record.text:(el.tagName==="BODY"?"":(el.children.length?el.innerText:el.textContent));
-  document.getElementById("ne-visual-text").disabled=!neVisualSelected.canEditText;
-  const css=el.ownerDocument.defaultView.getComputedStyle(el),styles=record.styles||{};
-  document.getElementById("ne-visual-text-color").value=neVisualColor(styles.color||css.color,"#111111");
-  document.getElementById("ne-visual-bg-color").value=neVisualColor(styles.backgroundColor||css.backgroundColor,"#ffffff");
-  document.getElementById("ne-visual-size").value=parseInt(styles["font-size"]||css.fontSize)||16;
-  document.getElementById("ne-visual-width").value=styles.width||"";
-  document.getElementById("ne-visual-height").value=styles.height||"";
-  document.getElementById("ne-visual-font").value=styles["font-family"]||"";
-  document.getElementById("ne-visual-weight").value=styles["font-weight"]||"";
-  document.getElementById("ne-visual-image").value=record.image||record.backgroundImage||el.src||"";
-  const bgValue=styles["background-color"]||css.backgroundColor;
-  const alpha=String(bgValue).match(/rgba\([^,]+,[^,]+,[^,]+,\s*([0-9.]+)\)/);
-  document.getElementById("ne-visual-opacity").value=alpha?Math.round(Number(alpha[1])*100):100;
-}
-function neVisualColor(value,fallback){const m=String(value||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(m)return "#"+m.slice(1,4).map(x=>Number(x).toString(16).padStart(2,"0")).join("");return /^#[0-9a-f]{6}$/i.test(value)?value:fallback}
-function neVisualApplyProperties(){
-  if(!neVisualSelected){neAdminMessage("ne-visual-status","Primero seleccioná un elemento en la vista previa.");return}
-  const selector=neVisualSelected.selector,record=neVisualGetRecord(selector),text=document.getElementById("ne-visual-text").value;
-  if(neVisualSelected.canEditText)record.text=text;
-  const bg= document.getElementById("ne-visual-bg-color").value;
-  const alpha=Math.max(0,Math.min(100,Number(document.getElementById("ne-visual-opacity").value)))/100;
-  record.styles={...(record.styles||{}),color:document.getElementById("ne-visual-text-color").value,"background-color":`rgba(${parseInt(bg.slice(1,3),16)},${parseInt(bg.slice(3,5),16)},${parseInt(bg.slice(5,7),16)},${alpha})`,"font-size":Math.max(8,Math.min(160,Number(document.getElementById("ne-visual-size").value)||16))+"px",width:document.getElementById("ne-visual-width").value.trim(),height:document.getElementById("ne-visual-height").value.trim()};
-  const font=document.getElementById("ne-visual-font").value,weight=document.getElementById("ne-visual-weight").value;
-  record.styles["font-family"]=font;record.styles["font-weight"]=weight;
-  const image=document.getElementById("ne-visual-image").value.trim();
-  if(image){if(neVisualSelected.tag==="IMG")record.image=image;else{record.backgroundImage=image;record.styles["background-size"]="cover";record.styles["background-position"]="center"}}
-  else{delete record.image;delete record.backgroundImage;delete record.styles["background-size"];delete record.styles["background-position"]}
-  delete record.deleted;neVisualPushHistory();neVisualApplyToFrame();neVisualSelectAfterApply(selector);
-  neAdminMessage("ne-visual-status","Cambios aplicados en la vista previa. Guardá borrador o publicá para que los vean tus clientes.");
-}
-async function neVisualUploadImage(){
-  const file=document.getElementById("ne-visual-image-file").files?.[0];
-  if(!file){neAdminMessage("ne-visual-status","Elegí una imagen primero.");return}
-  if(!neVisualSelected){neAdminMessage("ne-visual-status","Primero seleccioná dónde querés colocar la imagen.");return}
-  try{
-    neAdminMessage("ne-visual-status","Subiendo imagen...");
-    const urls=await neUploadImages([file],"visual-editor");
-    if(!urls.length)throw new Error("No se pudo subir la imagen.");
-    document.getElementById("ne-visual-image").value=urls[0];
-    neVisualApplyProperties();
-  }catch(e){neAdminMessage("ne-visual-status",e.message||"No se pudo subir la imagen.",true)}
-}
-function neVisualSelectAfterApply(selector){const frame=document.getElementById("ne-visual-frame");try{const el=frame.contentDocument.querySelector(selector);if(el)neVisualSelectElement(el)}catch(e){}}
-function neVisualUndo(){if(neVisualHistoryIndex<=0)return;neVisualHistoryIndex--;neVisualDesign=JSON.parse(JSON.stringify(neVisualHistory[neVisualHistoryIndex]));neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualRedo(){if(neVisualHistoryIndex>=neVisualHistory.length-1)return;neVisualHistoryIndex++;neVisualDesign=JSON.parse(JSON.stringify(neVisualHistory[neVisualHistoryIndex]));neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualToggleMode(){neVisualMode=neVisualMode==="edit"?"preview":"edit";document.getElementById("ne-visual-mode").textContent=neVisualMode==="edit"?"Vista previa":"Editar página";if(neVisualMode==="preview")neVisualClearSelection()}
-function neVisualClearSelection(){const frame=document.getElementById("ne-visual-frame");frame?.contentDocument?.querySelectorAll(".ne-visual-selected").forEach(x=>x.classList.remove("ne-visual-selected"));neVisualSelected=null;document.getElementById("ne-visual-selected-title").textContent="PROPIEDADES";document.getElementById("ne-visual-selected-help").textContent="Seleccioná algo en la vista previa para ver sus opciones."}
-function neVisualResetElement(){if(!neVisualSelected)return;neVisualDesign.elements=neVisualDesign.elements.filter(x=>x.selector!==neVisualSelected.selector);neVisualPushHistory();neVisualApplyToFrame();neVisualClearSelection()}
-function neVisualDeleteElement(){if(!neVisualSelected)return;const record=neVisualGetRecord(neVisualSelected.selector);record.deleted=true;neVisualPushHistory();neVisualApplyToFrame();neVisualClearSelection()}
-function neVisualSelectBackground(){const frame=document.getElementById("ne-visual-frame");if(!frame?.contentDocument)return;neVisualSelectElement(frame.contentDocument.body)}
-function neVisualAddSection(){
-  const title=prompt("Nombre de la nueva sección:","LO NUEVO");if(!title)return;
-  const id="seccion-"+neSlug(title)+"-"+Date.now().toString().slice(-5);
-  neVisualDesign.sections.push({id,title,eyebrow:"NUEVA COLECCIÓN",subtitle:"",body:"",background:"#f7f7f5",color:"#111111",visible:true});
-  neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList();
-  neAdminMessage("ne-visual-status","Sección creada. Los productos se pueden asociar desde la edición de cada producto.");
-}
-function neVisualAddText(){
-  const text=prompt("Escribí el texto que querés agregar:");if(!text)return;
-  const id="texto-editor-"+Date.now();
-  const section={id,title:"",eyebrow:"",subtitle:"",body:text,background:"#f7f7f5",color:"#111111",visible:true};
-  neVisualDesign.sections.push(section);neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList();
-}
-function neVisualAddImage(){
-  neVisualNewImageTitle=prompt("Nombre o título de la imagen:","Imagen nueva")||"Imagen nueva";
-  const input=document.getElementById("ne-visual-new-image-file");if(input)input.click();
-}
-function neVisualRenderSectionsList(){
-  const box=document.getElementById("ne-visual-sections-list");if(!box)return;
-  const productSection=document.getElementById("ne-product-section");
-  if(productSection){const selected=productSection.value;productSection.innerHTML='<option value="">Catálogo general</option>'+neVisualDesign.sections.map(sec=>`<option value="${neEscape(sec.id)}">${neEscape(sec.title||"Texto agregado")}</option>`).join("");productSection.value=selected;}
-  box.innerHTML=neVisualDesign.sections.map((sec,index)=>`<div class="ne-visual-section-row"><span>${neEscape(sec.title||"Texto agregado")}</span><span><button type="button" onclick="neVisualEditSection('${neEscape(sec.id)}')">Editar</button><button type="button" onclick="neVisualDuplicateSection('${neEscape(sec.id)}')">Duplicar</button><button type="button" onclick="neVisualToggleSection('${neEscape(sec.id)}')">${sec.visible===false?"Mostrar":"Ocultar"}</button><button type="button" onclick="neVisualMoveSection(${index},-1)">↑</button><button type="button" onclick="neVisualMoveSection(${index},1)">↓</button><button type="button" onclick="neVisualRemoveSection('${neEscape(sec.id)}')">×</button></span></div>`).join("");
-}
-function neVisualEditSection(id){
-  const sec=neVisualDesign.sections.find(x=>x.id===id);if(!sec)return;
-  const title=prompt("Título de la sección:",sec.title||"");if(title===null)return;
-  const subtitle=prompt("Texto secundario:",sec.subtitle||"");if(subtitle===null)return;
-  const body=prompt("Descripción o texto de la sección:",sec.body||"");if(body===null)return;
-  const image=prompt("URL de imagen (dejá vacío si no querés imagen):",sec.image||"");if(image===null)return;
-  sec.title=title;sec.subtitle=subtitle;sec.body=body;sec.image=image.trim();neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList();
-}
-function neVisualDuplicateSection(id){const sec=neVisualDesign.sections.find(x=>x.id===id);if(!sec)return;const copy=JSON.parse(JSON.stringify(sec));copy.id=sec.id+"-copia-"+Date.now().toString().slice(-4);copy.title=(sec.title||"Sección")+" (copia)";neVisualDesign.sections.push(copy);neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualToggleSection(id){const sec=neVisualDesign.sections.find(x=>x.id===id);if(!sec)return;sec.visible=sec.visible===false;neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualMoveSection(index,delta){const next=index+delta;if(next<0||next>=neVisualDesign.sections.length)return;const [item]=neVisualDesign.sections.splice(index,1);neVisualDesign.sections.splice(next,0,item);neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualRemoveSection(id){if(!confirm("¿Eliminar esta sección?"))return;neVisualDesign.sections=neVisualDesign.sections.filter(x=>x.id!==id);neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList()}
-function neVisualSetViewport(mode){const stage=document.querySelector(".ne-visual-stage");stage?.classList.toggle("mobile-preview",mode==="mobile")}
-async function neVisualSaveDraft(){try{await neCheckAdmin();const {error}=await neSupabase.from("site_settings").upsert({key:"visual_editor_draft",value:neVisualDesign,updated_at:new Date().toISOString()},{onConflict:"key"});if(error)throw error;neAdminMessage("ne-visual-status","Borrador guardado. Todavía no está publicado.");}catch(e){neAdminMessage("ne-visual-status",e.message||"No se pudo guardar el borrador.",true)}}
-async function neVisualPublish(){try{await neCheckAdmin();const {error}=await neSupabase.from("site_settings").upsert([{key:"visual_editor",value:neVisualDesign,updated_at:new Date().toISOString()},{key:"visual_editor_draft",value:neVisualDesign,updated_at:new Date().toISOString()}],{onConflict:"key"});if(error)throw error;neVisualApplyDesignToDocument(document,neVisualDesign);neAdminMessage("ne-visual-status","Publicado. La tienda pública mostrará estos cambios al actualizar.");}catch(e){neAdminMessage("ne-visual-status",e.message||"No se pudo publicar.",true)}}
-async function neVisualLoadDraft(){try{const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","visual_editor_draft").maybeSingle();if(error)throw error;if(data?.value){neVisualSetDesign(neParseJsonValue(data.value,{}));neAdminMessage("ne-visual-status","Borrador recuperado.");}}catch(e){console.warn(e)}}
-async function neVisualInit(){
-  const frame=document.getElementById("ne-visual-frame");if(!frame)return;
-  const newImageInput=document.getElementById("ne-visual-new-image-file");
-  if(newImageInput&&!newImageInput.dataset.bound){newImageInput.dataset.bound="1";newImageInput.addEventListener("change",async()=>{
-    const file=newImageInput.files?.[0];if(!file)return;
-    try{neAdminMessage("ne-visual-status","Subiendo imagen...");const urls=await neUploadImages([file],"visual-editor");if(!urls.length)throw new Error("No se pudo subir la imagen.");
-      const id="imagen-editor-"+Date.now();neVisualDesign.sections.push({id,title:neVisualNewImageTitle||"Imagen nueva",eyebrow:"",subtitle:"",body:"",image:urls[0],background:"#f7f7f5",color:"#111111",visible:true});
-      neVisualPushHistory();neVisualApplyToFrame();neVisualRenderSectionsList();neAdminMessage("ne-visual-status","Imagen agregada. Guardá borrador o publicá para mostrarla.");
-    }catch(e){neAdminMessage("ne-visual-status",e.message||"No se pudo subir la imagen.",true)}finally{newImageInput.value=""}
-  })}
-  try{
-    const {data,error}=await neSupabase.from("site_settings").select("value").eq("key","visual_editor").maybeSingle();
-    if(error)throw error;
-    neVisualSetDesign(neParseJsonValue(data?.value,{}));
-    const {data:draft,error:draftError}=await neSupabase.from("site_settings").select("value").eq("key","visual_editor_draft").maybeSingle();
-    if(!draftError&&draft?.value){neVisualSetDesign(neParseJsonValue(draft.value,{}));neAdminMessage("ne-visual-status","Se cargó el último borrador guardado.");}
-  }catch(e){neAdminMessage("ne-visual-status",e.message||"No se pudo cargar el diseño guardado.",true)}
-  frame.src=window.location.pathname+"?preview=1&v="+Date.now();
-  frame.addEventListener("load",()=>{neVisualFrameReady();});
-}
-// ===== FIN EDITOR VISUAL =====
-
 async function neStart(){
   if(neAdminMode){
     try{
@@ -2086,7 +1816,6 @@ async function neStart(){
   }
   await neLoadProducts();
   await neLoadTheme();
-  await neLoadVisualDesign();
   renderProducts();
   renderFavorites();
   renderCart();
@@ -2100,3 +1829,4 @@ neStart();
 
 </body>
 </html>
+Mostrando index_nueva_era_admin_actualizado.html Página 1 de 2
