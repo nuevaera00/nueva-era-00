@@ -831,6 +831,8 @@ body:not(.ne-admin-mode) #carrito.cart-section .cart-total{
 .ne-product-image-card button{width:100%;margin-top:6px;border:1px solid #bbb;border-radius:5px;background:#fff;padding:6px;font-size:11px;cursor:pointer}
 .ne-preview-workspace.view-mode{background:#e5e7eb}
 .ne-preview-workspace.view-mode #ne-store-preview{box-shadow:0 8px 30px #0002}
+
+.ne-content-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.ne-content-pane{padding:14px 0}.ne-content-pane h3{margin:8px 0 14px}.ne-section-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e1e1e1;border-radius:8px;margin:8px 0;background:#fff}.ne-section-row .meta{flex:1;min-width:0}.ne-section-row button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 9px;cursor:pointer}.ne-section-row small{color:#777}.ne-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.ne-media-card{border:1px solid #ddd;border-radius:8px;padding:8px;min-width:0}.ne-media-card img{width:100%;height:130px;object-fit:contain;background:#f5f5f5}.ne-media-card small{display:block;overflow-wrap:anywhere;color:#555;margin-top:6px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -1056,6 +1058,25 @@ FORMA DE VESTIR.</textarea>
           </div>
           <div class="ne-builder-publish"><button class="ne-admin-btn" type="button" onclick="neSaveTheme()">PUBLICAR CAMBIOS</button><button class="ne-admin-btn light" type="button" onclick="neResetTheme()">RESTABLECER</button><p class="ne-admin-status" id="ne-admin-theme-status"></p></div>
         </aside>
+      </section>
+      <section class="ne-admin-panel" id="ne-content-tools">
+        <h2>Administración de contenido</h2>
+        <p class="ne-admin-muted">Herramientas adicionales para organizar contenido, guardar borradores y consultar imágenes usadas en productos.</p>
+        <div class="ne-content-tabs">
+          <button type="button" class="ne-admin-btn" onclick="neContentTab('sections')">Secciones</button>
+          <button type="button" class="ne-admin-btn light" onclick="neContentTab('media')">Imágenes</button>
+          <button type="button" class="ne-admin-btn light" onclick="neContentTab('history')">Historial</button>
+          <button type="button" class="ne-admin-btn light" onclick="neSaveDraft()">Guardar borrador</button>
+          <button type="button" class="ne-admin-btn light" onclick="neRestoreDraft()">Recuperar borrador</button>
+        </div>
+        <div id="ne-content-sections" class="ne-content-pane">
+          <h3>Secciones personalizadas</h3>
+          <div class="ne-admin-grid"><div class="ne-admin-field"><label for="ne-section-title">NOMBRE</label><input id="ne-section-title" placeholder="Ej. Novedades"></div><div class="ne-admin-field"><label for="ne-section-description">DESCRIPCIÓN</label><input id="ne-section-description" placeholder="Descripción breve"></div></div>
+          <div class="ne-admin-actions"><button type="button" class="ne-admin-btn" onclick="neAddSection()">AGREGAR SECCIÓN</button></div>
+          <div id="ne-sections-list"></div><p class="ne-admin-status" id="ne-sections-status"></p>
+        </div>
+        <div id="ne-content-media" class="ne-content-pane" hidden><h3>Biblioteca de imágenes usadas</h3><p class="ne-admin-muted">Vista de imágenes asociadas a productos. La carga y eliminación de archivos del almacenamiento requiere configurar el bucket de Supabase.</p><div id="ne-media-library" class="ne-media-grid"></div></div>
+        <div id="ne-content-history" class="ne-content-pane" hidden><h3>Historial de diseño</h3><p class="ne-admin-muted">Se guardan instantáneas locales de la configuración en este navegador.</p><div class="ne-admin-actions"><button type="button" class="ne-admin-btn light" onclick="neUndoTheme()">DESHACER</button><button type="button" class="ne-admin-btn light" onclick="neRedoTheme()">REHACER</button></div><div id="ne-history-list"></div></div>
       </section>
       <section class="ne-admin-panel">
         <h2>Productos</h2>
@@ -1919,6 +1940,10 @@ async function neStart(){
   }
   await neLoadProducts();
   await neLoadTheme();
+  await neLoadCustomSections();
+  try{neThemeHistory=JSON.parse(localStorage.getItem('ne_theme_history')||'[]');neThemeHistoryIndex=Number(localStorage.getItem('ne_theme_history_index')??(neThemeHistory.length-1));}catch(e){neThemeHistory=[];neThemeHistoryIndex=-1;}
+  neCaptureThemeHistory();
+  if(!neHistoryBound){['ne-hero-title','ne-hero-new-color','ne-hero-form-color','ne-hero-subtitle','ne-hero-eyebrow','ne-hero-button','ne-color-header','ne-color-hero','ne-color-page','ne-color-text','ne-color-nav','ne-color-footer','ne-color-button','ne-color-cart','ne-font-family','ne-title-size','ne-body-size'].forEach(id=>document.getElementById(id)?.addEventListener('change',neCaptureThemeHistory));neHistoryBound=true;}
   renderProducts();
   renderFavorites();
   renderCart();
@@ -1927,6 +1952,24 @@ async function neStart(){
 neStart();
 // ===== FIN ADMINISTRACIÓN PRIVADA =====
 
+
+
+// Herramientas de contenido: secciones, borradores, biblioteca e historial.
+let neCustomSections=[];
+let neThemeHistory=[];let neThemeHistoryIndex=-1;let neHistoryBound=false;
+function neContentTab(tab){['sections','media','history'].forEach(k=>{const p=document.getElementById('ne-content-'+k);if(p)p.hidden=k!==tab;});if(tab==='sections')neRenderSections();if(tab==='media')neRenderMedia();if(tab==='history')neRenderHistory();}
+async function neLoadCustomSections(){try{const {data,error}=await neSupabase.from('site_settings').select('value').eq('key','custom_sections').maybeSingle();if(error)throw error;neCustomSections=Array.isArray(data?.value)?data.value:[];neRenderSections();}catch(e){console.warn('Secciones:',e.message);neCustomSections=JSON.parse(localStorage.getItem('ne_custom_sections')||'[]');neRenderSections();}}
+function neRenderSections(){const box=document.getElementById('ne-sections-list');if(!box)return;box.innerHTML='';if(!neCustomSections.length){box.innerHTML='<p class="ne-admin-muted">Todavía no creaste secciones personalizadas.</p>';return;}neCustomSections.forEach((it,x)=>{const row=document.createElement('div');row.className='ne-section-row';const meta=document.createElement('div');meta.className='meta';const strong=document.createElement('strong');strong.textContent=it.title;const small=document.createElement('small');small.textContent=(it.description||'Sin descripción')+' · '+(it.visible?'Visible':'Oculta');meta.append(strong,document.createElement('br'),small);row.append(meta);[['↑',()=>neMoveSection(x,-1)],['↓',()=>neMoveSection(x,1)],[it.visible?'Ocultar':'Mostrar',()=>{it.visible=!it.visible;nePersistSections();}],['Duplicar',()=>{neCustomSections.splice(x+1,0,{...it,title:it.title+' (copia)'});nePersistSections();}],['Eliminar',()=>{if(confirm('¿Eliminar esta sección personalizada?')){neCustomSections.splice(x,1);nePersistSections();}}]].forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b);});box.append(row);});}
+function neAddSection(){const title=document.getElementById('ne-section-title')?.value.trim();const description=document.getElementById('ne-section-description')?.value.trim()||'';if(!title){neAdminMessage('ne-sections-status','Escribí un nombre para la sección.',true);return;}neCustomSections.push({id:'sec_'+Date.now(),title,description,visible:true,createdAt:new Date().toISOString()});document.getElementById('ne-section-title').value='';document.getElementById('ne-section-description').value='';nePersistSections();}
+function neMoveSection(i,d){const j=i+d;if(j<0||j>=neCustomSections.length)return;[neCustomSections[i],neCustomSections[j]]=[neCustomSections[j],neCustomSections[i]];nePersistSections();}
+async function nePersistSections(){localStorage.setItem('ne_custom_sections',JSON.stringify(neCustomSections));neRenderSections();try{const {error}=await neSupabase.from('site_settings').upsert({key:'custom_sections',value:neCustomSections,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)throw error;neAdminMessage('ne-sections-status','Secciones guardadas. Nota: por ahora se administran en el panel; todavía no se insertan automáticamente en la página pública.');}catch(e){neAdminMessage('ne-sections-status','Guardadas en este navegador. Para sincronizar con la nube revisá site_settings: '+e.message,true);}}
+function neSaveDraft(){const draft={theme:neThemeValues(),savedAt:new Date().toISOString()};localStorage.setItem('ne_store_draft',JSON.stringify(draft));neAdminMessage('ne-admin-theme-status','Borrador guardado en este navegador. Todavía no se publicó.');}
+function neRestoreDraft(){try{const d=JSON.parse(localStorage.getItem('ne_store_draft')||'null');if(!d?.theme){neAdminMessage('ne-admin-theme-status','No hay borrador guardado en este navegador.',true);return;}neSetThemeFields(d.theme);neApplyTheme(d.theme);neAdminMessage('ne-admin-theme-status','Borrador recuperado en la vista previa. Publicalo cuando quieras aplicarlo a la tienda.');}catch(e){neAdminMessage('ne-admin-theme-status','No se pudo recuperar el borrador.',true);}}
+function neCaptureThemeHistory(){if(!document.getElementById('ne-admin-content')||!neSupabase?.auth)return;const v=neThemeValues();if(neThemeHistoryIndex>=0&&JSON.stringify(neThemeHistory[neThemeHistoryIndex])===JSON.stringify(v))return;neThemeHistory=neThemeHistory.slice(0,neThemeHistoryIndex+1);neThemeHistory.push(v);if(neThemeHistory.length>30)neThemeHistory.shift();neThemeHistoryIndex=neThemeHistory.length-1;localStorage.setItem('ne_theme_history',JSON.stringify(neThemeHistory));neRenderHistory();}
+function neApplyHistoryAt(i){if(i<0||i>=neThemeHistory.length)return;neThemeHistoryIndex=i;neSetThemeFields(neThemeHistory[i]);neApplyTheme(neThemeHistory[i]);localStorage.setItem('ne_theme_history_index',String(i));neRenderHistory();}
+function neUndoTheme(){neApplyHistoryAt(neThemeHistoryIndex-1)}function neRedoTheme(){neApplyHistoryAt(neThemeHistoryIndex+1)}
+function neRenderHistory(){const box=document.getElementById('ne-history-list');if(!box)return;box.innerHTML='';neThemeHistory.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='ne-view-btn';b.style.margin='5px';b.textContent=(i===neThemeHistoryIndex?'● ':'')+'Versión '+(i+1)+' · '+(h.heroTitle||'Diseño').replace(/\n/g,' ').slice(0,35);b.onclick=()=>neApplyHistoryAt(i);box.append(b);});if(!neThemeHistory.length)box.textContent='Todavía no hay versiones guardadas.';}
+function neRenderMedia(){const box=document.getElementById('ne-media-library');if(!box)return;box.innerHTML='';const urls=new Map();(neAdminProducts||products||[]).forEach(p=>(p.images||[p.image]).filter(Boolean).forEach(u=>urls.set(u,p.name||'Producto')));if(!urls.size){box.textContent='No se encontraron imágenes de productos cargadas.';return;}urls.forEach((name,url)=>{const card=document.createElement('div');card.className='ne-media-card';const img=document.createElement('img');img.src=url;img.alt=name;const label=document.createElement('small');label.textContent=name;card.append(img,label);box.append(card);});}
 
 </script>
 
