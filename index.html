@@ -820,7 +820,7 @@ body:not(.ne-admin-mode) #carrito.cart-section .cart-total{
 }
 
 
-/* Editor: modos separados y administrador de fotos */
+/* En VER TIENDA, la vista previa ocupa toda la grilla al ocultar las barras laterales. */ .ne-builder-shell.view-mode{grid-template-columns:minmax(0,1fr)!important} .ne-builder-shell.view-mode .ne-builder-stage{grid-column:1/-1;min-width:0} /* Editor: modos separados y administrador de fotos */
 .ne-builder-stagebar{flex-wrap:wrap}
 .ne-mode-switch,.ne-device-switch{display:flex;gap:7px;flex-wrap:wrap}
 #ne-mode-view.active{background:#fff;color:#171717;border-color:#171717;box-shadow:inset 0 0 0 1px #171717}
@@ -1853,9 +1853,10 @@ function neApplyTheme(settings){
 let neEditorMode='edit';
 function neSetEditorMode(mode){
   neEditorMode=mode==='view'?'view':'edit';
-  const view=document.getElementById('ne-mode-view'),edit=document.getElementById('ne-mode-edit'),workspace=document.getElementById('ne-preview-workspace'),properties=document.querySelector('.ne-builder-properties'),tools=document.querySelector('.ne-builder-tools');
+  const view=document.getElementById('ne-mode-view'),edit=document.getElementById('ne-mode-edit'),workspace=document.getElementById('ne-preview-workspace'),properties=document.querySelector('.ne-builder-properties'),tools=document.querySelector('.ne-builder-tools'),shell=document.querySelector('.ne-builder-shell');
   view?.classList.toggle('active',neEditorMode==='view');edit?.classList.toggle('active',neEditorMode==='edit');
   workspace?.classList.toggle('view-mode',neEditorMode==='view');
+  shell?.classList.toggle('view-mode',neEditorMode==='view');
   if(properties)properties.style.display=neEditorMode==='view'?'none':'';
   if(tools)tools.style.display=neEditorMode==='view'?'none':'';
   const frame=document.getElementById('ne-store-preview');
