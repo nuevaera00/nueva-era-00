@@ -834,7 +834,9 @@ body:not(.ne-admin-mode) #carrito.cart-section .cart-total{
 .ne-content-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.ne-content-pane{padding:14px 0}.ne-content-pane h3{margin:8px 0 14px}.ne-section-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e1e1e1;border-radius:8px;margin:8px 0;background:#fff}.ne-section-row .meta{flex:1;min-width:0}.ne-section-row button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:7px 9px;cursor:pointer}.ne-section-row small{color:#777}.ne-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.ne-media-card{border:1px solid #ddd;border-radius:8px;padding:8px;min-width:0}.ne-media-card img{width:100%;height:130px;object-fit:contain;background:#f5f5f5}.ne-media-card small{display:block;overflow-wrap:anywhere;color:#555;margin-top:6px}
 
 /* Fichas y fotografías con esquinas suavemente redondeadas */
-.product,.product-card-visual,.product-card-image,.product-image-placeholder{border-radius:12px!important;overflow:hidden}
+.ne-first-purchase-badge{position:absolute;left:10px;bottom:10px;top:auto;z-index:3;max-width:72%;padding:7px 9px;background:rgba(255,205,205,.88);color:#b51f2b;font-size:9px;font-weight:800;letter-spacing:.7px;line-height:1.25;border-radius:3px}
+.ne-soldout-badge{position:absolute;right:10px;top:10px;z-index:4;padding:8px 10px;background:rgba(15,15,15,.88);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:3px}
+.product-card-visual,.product-card-image,.product-image-placeholder{border-radius:12px!important;overflow:hidden}
 .product-card-visual{isolation:isolate;border-radius:12px!important;overflow:hidden}
 .product-card-visual img{border-radius:12px!important}
 .product-card-image{display:block;width:100%;height:100%;object-fit:cover}
@@ -1475,6 +1477,8 @@ function productCard(product){
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${product.id}')}"
            aria-label="Ver ${product.name}">
         ${visual}
+        ${product.promo!==false?'<span class="ne-first-purchase-badge">10% OFF EN TU PRIMERA COMPRA</span>':''}
+        ${product.soldOut?'<span class="ne-soldout-badge">AGOTADO</span>':''}
         <span class="product-card-category">${product.category}</span>
         <span class="product-card-view">VER PRENDA ↗</span>
       </div>
@@ -1514,15 +1518,15 @@ function openProductDetail(id){
   document.getElementById("detail-category").textContent=product.category;
   document.getElementById("detail-name").textContent=product.name;
   document.getElementById("detail-price").textContent=money(product.price);
-  document.getElementById("detail-stock").textContent=product.stock>0?`DISPONIBLES: ${product.stock} UNIDADES`:"SIN STOCK";
+  document.getElementById("detail-stock").textContent=product.soldOut?"AGOTADO":(product.stock>0?`DISPONIBLES: ${product.stock} UNIDADES`:"SIN STOCK");
   const size=document.getElementById("detail-size");
   const color=document.getElementById("detail-color");
   size.innerHTML=(product.sizes||["Único"]).map(v=>`<option value="${neEscape(v)}">${neEscape(v)}</option>`).join("");
   color.innerHTML=(product.colors||["Único"]).map(v=>`<option value="${neEscape(v)}">${neEscape(v)}</option>`).join("");
   const qty=document.getElementById("detail-qty");
-  qty.value=1;qty.max=Math.max(1,product.stock);qty.disabled=product.stock<1;
-  document.getElementById("detail-add").disabled=product.stock<1;
-  document.getElementById("detail-buy").disabled=product.stock<1;
+  qty.value=1;qty.max=Math.max(1,product.stock);qty.disabled=product.stock<1||product.soldOut;
+  document.getElementById("detail-add").disabled=product.stock<1||product.soldOut;
+  document.getElementById("detail-buy").disabled=product.stock<1||product.soldOut;
   document.getElementById("detail-add").onclick=()=>addToCartFromDetail(product.id);
   document.getElementById("detail-buy").onclick=()=>buyNowFromDetail(product.id);
   modal.dataset.productId=id;
@@ -1552,6 +1556,7 @@ function closeProductDetail(){
 }
 function addToCartFromDetail(id){
   const product=products.find(p=>p.id===id);if(!product)return;
+  if(product.soldOut||product.stock<1){alert("Este producto está agotado.");return;}
   const size=document.getElementById("detail-size").value;
   const color=document.getElementById("detail-color").value;
   const qty=Math.max(1,Math.min(product.stock,parseInt(document.getElementById("detail-qty").value,10)||1));
@@ -1559,6 +1564,7 @@ function addToCartFromDetail(id){
 }
 function buyNowFromDetail(id){
   const product=products.find(p=>p.id===id);if(!product)return;
+  if(product.soldOut||product.stock<1){alert("Este producto está agotado.");return;}
   const size=document.getElementById("detail-size").value;
   const color=document.getElementById("detail-color").value;
   const qty=Math.max(1,Math.min(product.stock,parseInt(document.getElementById("detail-qty").value,10)||1));
@@ -1623,6 +1629,7 @@ function neCartToast(message){
 function addToCart(id,selectedSize=null,selectedColor=null,selectedQuantity=null){
   const product=products.find(p=>p.id===id);
   if(!product)return;
+  if(product.soldOut||product.stock<1){alert("Este producto está agotado.");return;}
   const size=selectedSize??document.getElementById("size-"+id)?.value;
   const color=selectedColor??document.getElementById("color-"+id)?.value;
   const quantity=Number(selectedQuantity??document.getElementById("qty-"+id)?.value);
@@ -1819,6 +1826,8 @@ const neSupabase = window.supabase && window.supabase.createClient
   : null;
 let neAdminProducts = [];
 let neProductVideos = {};
+let neProductStatus = {};
+let neProductPromos = {};
 let neProductVideosDraft = [];
 const neAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
 if (neAdminMode) document.body.classList.add("ne-admin-mode");
@@ -1847,6 +1856,8 @@ function neMergeProduct(row){
     image:row.image||original.image||"",
     images:pictures,
     videos:Array.isArray(neProductVideos[row.slug])?neProductVideos[row.slug]:[],
+    soldOut:neProductStatus[row.slug]?.soldOut===true,
+    promo:neProductPromos[row.slug]!==false,
     _dbId:row.id,
     sort_order:row.sort_order,
     _active:row.is_active!==false
@@ -1858,9 +1869,12 @@ async function neLoadProducts(){
   if(error){console.warn("No se pudieron cargar los productos de Supabase:",error.message);return;}
   if(Array.isArray(data)){
     try{
-      const {data:mediaData,error:mediaError}=await neSupabase.from("site_settings").select("value").eq("key","product_videos").maybeSingle();
-      if(mediaError)throw mediaError;
-      neProductVideos=mediaData?.value&&typeof mediaData.value==="object"?mediaData.value:{};
+      const {data:settingsData,error:settingsError}=await neSupabase.from("site_settings").select("key,value").in("key",["product_videos","product_status","product_promos"]);
+      if(settingsError)throw settingsError;
+      const settings=Object.fromEntries((settingsData||[]).map(x=>[x.key,x.value]));
+      neProductVideos=settings.product_videos&&typeof settings.product_videos==="object"?settings.product_videos:{};
+      neProductStatus=settings.product_status&&typeof settings.product_status==="object"?settings.product_status:{};
+      neProductPromos=settings.product_promos&&typeof settings.product_promos==="object"?settings.product_promos:{};
     }catch(mediaError){console.warn("No se pudieron cargar los videos de productos:",mediaError.message);}
     neAdminProducts=data.map(neMergeProduct);
     products=neAdminProducts.filter(p=>p._active);
@@ -1893,6 +1907,8 @@ function neRenderAdminProducts(){
       <div class="ne-admin-product-actions">
         <button type="button" onclick="neAdminEditProduct('${neEscape(p.id)}')">Editar</button>
         <button type="button" onclick="neAdminToggleActive('${neEscape(p.id)}')">${p._active?"Quitar":"Activar"}</button>
+        <button type="button" onclick="neAdminToggleSoldOut('${neEscape(p.id)}')">${p.soldOut?"Quitar AGOTADO":"Marcar AGOTADO"}</button>
+        <button type="button" onclick="neAdminTogglePromo('${neEscape(p.id)}')">${p.promo?"Quitar promo":"Mostrar promo"}</button>
       </div>
     </div>`).join(""):'<p class="ne-admin-muted">Todavía no hay productos cargados.</p>';
 }
@@ -1913,6 +1929,9 @@ async function neSaveProductVideos(slug,videos){
   if(error)throw error;
   neProductVideos=next;
 }
+async function neSaveProductMap(key,map){const {error}=await neSupabase.from("site_settings").upsert({key,value:map,updated_at:new Date().toISOString()},{onConflict:"key"});if(error)throw error;}
+async function neAdminToggleSoldOut(slug){try{await neCheckAdmin();const next={...neProductStatus,[slug]:{...(neProductStatus[slug]||{}),soldOut:neProductStatus[slug]?.soldOut!==true}};await neSaveProductMap("product_status",next);neProductStatus=next;await neLoadProducts();neRenderAdminProducts();}catch(e){alert("No se pudo actualizar: "+(e.message||e));}}
+async function neAdminTogglePromo(slug){try{await neCheckAdmin();const next={...neProductPromos,[slug]:neProductPromos[slug]===false?true:false};await neSaveProductMap("product_promos",next);neProductPromos=next;await neLoadProducts();neRenderAdminProducts();}catch(e){alert("No se pudo actualizar: "+(e.message||e));}}
 function neAdminNewProduct(){
   neProductImagesDraft=[];neRenderProductImageManager();
   neProductVideosDraft=[];neRenderProductVideoManager();
@@ -2511,10 +2530,17 @@ function neRenderMedia(){const box=document.getElementById('ne-media-library');i
       const totals={};events.filter(x=>x.event_type==='product_view').forEach(x=>totals[x.product_slug]=(totals[x.product_slug]||0)+1);
       const top=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,6);
       qs('#ne-top-products').innerHTML=top.length?'<table><tbody>'+top.map(([k,v])=>`<tr><td>${String(k).replace(/[&<>"]/g,'')}</td><td>${v} vistas</td></tr>`).join('')+'</tbody></table>':'Todavía no hay datos.';
-      qs('#ne-recent-orders').innerHTML=orders.length?'<table><tbody>'+orders.slice(0,6).map(x=>`<tr><td>${String(x.reference||'Pedido').replace(/[&<>"]/g,'')}</td><td>${ars(x.revenue)}</td><td>${String(x.confirmed_at||'').slice(0,10)}</td></tr>`).join('')+'</tbody></table>':'Todavía no hay pedidos cargados.';
+      qs('#ne-recent-orders').innerHTML=orders.length?'<table><tbody>'+orders.slice(0,6).map(x=>`<tr><td>${String(x.reference||'Pedido').replace(/[&<>"]/g,'')}</td><td>${ars(x.revenue)}</td><td>${String(x.confirmed_at||'').slice(0,10)}</td><td><button type="button" class="ne-admin-btn light" onclick="neDeleteOrder('${String(x.id||'').replace(/[^a-zA-Z0-9-]/g,'')}')">ELIMINAR</button></td></tr>`).join('')+'</tbody></table>':'Todavía no hay pedidos cargados.';
       if(status)status.textContent='Estadísticas actualizadas.';
     }catch(e){if(status)status.textContent='No se pudieron cargar las estadísticas: '+(e.message||e);console.error(e);}
   }
+  async function neDeleteOrder(id){
+    if(!id||!confirm("¿Eliminar este ingreso confirmado? Se quitará de las estadísticas y ganancias. No se modificará el stock."))return;
+    const status=qs('#ne-order-status');
+    try{await neCheckAdmin();const {error}=await neSupabase.from("store_orders").delete().eq("id",id);if(error)throw error;if(status)status.textContent="Ingreso eliminado. Estadísticas y ganancias actualizadas.";await loadAnalytics();}
+    catch(err){if(status)status.textContent="No se pudo eliminar el ingreso: "+(err.message||err);}
+  }
+
   async function saveOrder(e){
     e.preventDefault();
     const status=qs('#ne-order-status');
